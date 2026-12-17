@@ -48,13 +48,20 @@ export TMPDIR="${work}"
 probe="${work}/probe.json"
 ffprobe -v error -show_streams -show_format -of json "${video}" > "${probe}" 2>/dev/null ||
   fail "ffprobe cannot read ${video}"
-duration="$(python3 -c '
+# One video and one audio stream for every measurement and the report: the default one, else
+# the first. ffmpeg's own pick can differ, so every call maps these by index.
+read -r duration video_index audio_index <<< "$(python3 -c '
 import json, sys
 data = json.load(open(sys.argv[1]))
-if not any(s.get("codec_type") == "video" for s in data.get("streams", [])):
+def pick(kind):
+    streams = [s for s in data.get("streams", []) if s.get("codec_type") == kind]
+    default = [s for s in streams if s.get("disposition", {}).get("default")]
+    return (default or streams or [{"index": "none"}])[0]["index"]
+if pick("video") == "none":
     sys.exit(1)
-print(float(data["format"]["duration"]))
+print(float(data["format"]["duration"]), pick("video"), pick("audio"))
 ' "${probe}")" || fail "${video} has no video stream or no duration"
+[[ -n "${video_index}" ]] || fail "${video} has no video stream or no duration"
 
 # Beat boundaries, one per line as %.2f, each strictly between 0 and the duration.
 if [[ -n "${beat_times}" ]]; then
@@ -75,15 +82,22 @@ fi
 # Sheet: 24 frames, each from the middle of an equal slice of the video, tiled 6 by 4.
 for i in $(seq 0 23); do
   at="$(python3 -c "print(${duration} * (${i} + 0.5) / 24)")"
-  ffmpeg -nostdin -v error -ss "${at}" -i "${video}" -frames:v 1 -vf 'scale=480:-2' -q:v 3 \
-    "${work}/sheet-$(printf '%02d' "${i}").jpg" || fail "cannot read a frame at ${at}s"
+  sample="${work}/sheet-$(printf '%02d' "${i}").jpg"
+  # A seek past the last frame's timestamp writes nothing (and fails on newer ffmpeg), so the
+  # sample falls back to the last frame.
+  ffmpeg -nostdin -v quiet -ss "${at}" -i "${video}" -map "0:${video_index}" -frames:v 1 \
+    -vf 'scale=480:-2' -q:v 3 "${sample}" || true
+  if [[ ! -s "${sample}" ]]; then
+    ffmpeg -nostdin -v error -y -sseof -1 -i "${video}" -map "0:${video_index}" \
+      -vf 'scale=480:-2' -q:v 3 -update 1 "${sample}" || fail "cannot read a frame at ${at}s"
+  fi
 done
 ffmpeg -nostdin -v error -y -framerate 1 -i "${work}/sheet-%02d.jpg" \
   -vf 'tile=6x4:margin=8:padding=8:color=gray' -frames:v 1 -q:v 3 "${out_dir}/sheet.jpg" ||
   fail 'cannot build the contact sheet'
 
 # Cuts: scene detection, then merged and measured in python3 so a video with no cut still works.
-ffmpeg -nostdin -v info -i "${video}" -an \
+ffmpeg -nostdin -v info -i "${video}" -map "0:${video_index}" \
   -vf "select='gt(scene,${scene_threshold})',showinfo" -f null - 2> "${work}/scenes.log" ||
   fail 'scene detection failed'
 python3 - "${work}/scenes.log" "${duration}" "${merge_gap}" > "${out_dir}/cuts.txt" <<'PY'
@@ -110,7 +124,7 @@ strip() {
   local kind="${1}" index="${2}" at="${3}" start span
   start="$(python3 -c "print(max(0.0, ${at} - ${strip_side}))")"
   span="$(python3 -c "print(${at} + ${strip_side} + 0.05 - ${start})")"
-  ffmpeg -nostdin -v error -y -ss "${start}" -i "${video}" -t "${span}" \
+  ffmpeg -nostdin -v error -y -ss "${start}" -i "${video}" -t "${span}" -map "0:${video_index}" \
     -vf 'fps=10,scale=320:-2,tile=7x1:margin=4:padding=4:color=gray' -frames:v 1 -q:v 3 \
     "${out_dir}/transitions/${kind}-$(printf '%02d' "${index}")_${at}s.jpg" ||
     fail "cannot build the strip for the ${kind} at ${at}s"
@@ -128,24 +142,22 @@ while IFS= read -r beat; do
 done < "${work}/beats.txt"
 
 # Loudness: EBU R128 integrated loudness and true peak from the summary block.
-has_audio="$(python3 -c '
-import json, sys
-print(any(s.get("codec_type") == "audio" for s in json.load(open(sys.argv[1]))["streams"]))
-' "${probe}")"
-if [[ "${has_audio}" == 'True' ]]; then
-  ffmpeg -nostdin -v info -i "${video}" -vn -af 'ebur128=peak=true' -f null - 2> "${work}/loudness.log" ||
+if [[ "${audio_index}" != 'none' ]]; then
+  ffmpeg -nostdin -v info -i "${video}" -map "0:${audio_index}" -af 'ebur128=peak=true' -f null - 2> "${work}/loudness.log" ||
     fail 'loudness measurement failed'
 else
   : > "${work}/loudness.log"
 fi
 
-python3 - "${probe}" "${work}/loudness.log" "${out_dir}/cuts.txt" "${video}" > "${out_dir}/report.txt" <<'PY'
+python3 - "${probe}" "${work}/loudness.log" "${out_dir}/cuts.txt" "${video}" "${video_index}" \
+  "${audio_index}" > "${out_dir}/report.txt" <<'PY'
 import json, re, sys
 
-probe, loudness_log, cuts_file, video = sys.argv[1:5]
+probe, loudness_log, cuts_file, video, video_index, audio_index = sys.argv[1:7]
 data = json.load(open(probe))
-v = next(s for s in data["streams"] if s.get("codec_type") == "video")
-a = next((s for s in data["streams"] if s.get("codec_type") == "audio"), None)
+streams = {str(s["index"]): s for s in data["streams"]}
+v = streams[video_index]
+a = streams.get(audio_index)
 num, den = (int(x) for x in v.get("avg_frame_rate", "0/1").split("/"))
 fps = num / den if den else 0.0
 

@@ -4,7 +4,9 @@ Consistent image sets with [Higgsfield](https://higgsfield.ai): write the style 
 repeated object as a prop, then render and check the set. Premium product and promo videos, in code
 or with AI video models, checked on every render. Needs the Higgsfield connector, or the signed-in
 `higgsfield` CLI as a fallback, plus `jq`, `curl`, and ImageMagick. Videos also need FFmpeg and
-`python3`, plus Node.js 22.19+ for the code route.
+`python3`, plus Node.js 22.19+ for the code route. AI video also needs the signed-in `higgsfield` CLI
+for cost quotes and Higgsfield's `higgsfield-generate` skill
+(`/plugin marketplace add higgsfield-ai/skills`, then `/plugin install higgsfield@higgsfield`).
 
 This bucket is its own Claude Code plugin (`claude plugin install art@skrrt`), so its skills are
 namespaced `/art:style`, `/art:prop`, `/art:image`, and `/art:video`.

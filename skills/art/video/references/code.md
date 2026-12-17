@@ -13,8 +13,9 @@ Chrome and FFmpeg. Needs Node 22.19+ and FFmpeg.
 1. Before the first `npx hyperframes` call, set `HYPERFRAMES_NO_TELEMETRY=1` and `DO_NOT_TRACK=1`
    (no telemetry), plus `HYPERFRAMES_SKIP_SKILLS=1` and `HYPERFRAMES_NO_UPDATE_CHECK=1` (no skill
    installs, no update checks).
-2. New project: `npx hyperframes init video/<name>/project --skip-skills`, always. Without the
-   flag, `init` installs its skills globally into Claude Code
+2. New project: from the home folder, so the project's `node_modules` and `.npmrc` cannot pick the
+   CLI, run `npx hyperframes init <project-root>/video/<name>/project --skip-skills` with an
+   absolute path, always. Without the flag, `init` installs its skills globally into Claude Code
    (`skills add … --global --agent claude-code`), not into the project.
 3. Load its skills when the session already has them: `/hyperframes`, plus `/hyperframes-cli` and
    `/media-use` (media sourcing) when the job needs them. Otherwise read the copies bundled in the
@@ -29,7 +30,8 @@ Chrome and FFmpeg. Needs Node 22.19+ and FFmpeg.
      directly. The launcher starts npm in the home folder, so the project's `package.json`,
      `node_modules`, and `.npmrc` cannot pick the CLI, and it passes step 1's variables on. Once
      the skills are loaded, run every `npx hyperframes` line in this file that way. Only a call
-     made before the bundle is on disk (the first `init`, when npx has not fetched it) runs plain.
+     made before the bundle is on disk (the first `init`, when npx has not fetched it) runs as
+     step 2 says.
    - Skip what they ask you to run that `SKILL.md` rules out: `events` (the usage beacon) and
      `feedback` (reports to HeyGen). Skip `usage --json` too: it sends no telemetry, but it reads
      the harness's plan usage, which a film does not need.

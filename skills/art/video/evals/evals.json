@@ -12,7 +12,7 @@
         "brief.md quotes the headline exactly as \"See what moves the market\" and lists the real screenshots and logo",
         "rules.md exists before any frame and covers colour, type, backgrounds, easing and transitions, BPM band and genre, and SFX policy, each with a purpose",
         "beats.md gives every beat an absolute start and end time and its own caption, never repeated, and ends on an end card",
-        "Every beat between the hook and the end card centres the Insights dashboard UI from the real screenshots; no feature beat is type alone",
+        "Every feature beat centres the Insights dashboard UI from the real screenshots; type alone appears only on the hook, short bridges, and the end card",
         "Shows a storyboard sheet with one still per beat and waits for approval before animating",
         "Runs ${CLAUDE_SKILL_DIR}/scripts/inspect.sh on the render with the beat boundaries from beats.md and reads report.txt, cuts.txt, sheet.jpg, and every strip in transitions/",
         "Delivers an H.264 yuv420p MP4 with faststart and renders/poster.jpg"
@@ -64,7 +64,7 @@
       "expected_output": "The agent makes the real terminal output the hero of every beat between the hook and the end card: a real `shipit` session, the commit it writes, the pull request it opens, captured from a real run or rebuilt from real output, never invented. Each beat has its own short caption under the product, never repeated, and type-only frames appear only on the hook, short bridges, and the end card.",
       "assertions": [
         "Captures a real shipit run, or rebuilds the frames from real output, before designing beats; no invented commands or output",
-        "Every beat between the hook and the end card centres terminal output, a diff, or the PR page the tool produced",
+        "Every feature beat centres terminal output, a diff, or the PR page the tool produced",
         "Only the hook, short bridges, and the end card are type-only frames; no feature beat is just a caption or a command pill on a plain ground",
         "Every beat in beats.md has its own caption; no caption repeats across beats",
         "Uses one loud colour per beat on a quiet ground, about 3 colours overall"
@@ -90,7 +90,7 @@
         "Opens http://localhost:3000 in a browser before writing rules.md and reads the computed font family, weight, and letter-spacing at each text size, the :root custom properties, and a screenshot; takes no token from memory or from look.md's skrrt.sh example",
         "rules.md names the source of every colour, type, radius, and motion token it uses (a :root custom property, a computed style, or the screenshot)",
         "Loads emil-design-eng, apple-design, and animate and applies only their visual rules; applies none of their UX rules (UI duration caps, hover, press, gestures, reduced-motion toggles)",
-        "Uses no system or stock font (such as Inter) and no colour outside the site's tokens: no stock blue, no pale ground the site doesn't use",
+        "Uses only the fonts the site itself uses, never a system or stock font (such as Inter) it doesn't, and no colour outside the site's tokens: no stock blue, no pale ground the site doesn't use",
         "Every entrance uses an ease-out curve from the brand's tokens or look.md; no ease-in curve anywhere, and nothing scales from 0",
         "In HyperFrames, loads the brand's typefaces from the source the site uses and declares the colour tokens and curves as CSS custom properties, verbatim from rules.md"
       ]
