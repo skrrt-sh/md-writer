@@ -1,6 +1,6 @@
 interface:
   display_name: "Self-Documenting"
-  short_description: "Keep code the single source of truth; prose only where inevitable"
-  default_prompt: "Use $self-documenting while writing or reviewing code, comments, docs, or AGENTS.md: keep the code the source of truth, comments to why in three lines at most, docs to decisions, AGENTS.md to how to work."
+  short_description: "Code is the single source of truth; prose only where needed"
+  default_prompt: "Use $self-documenting to clean up the comments and docs in this change."
 policy:
   allow_implicit_invocation: true

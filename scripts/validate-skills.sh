@@ -73,6 +73,10 @@ while IFS= read -r skill_md; do
   [[ -f "${skill_dir}/agents/openai.yaml" ]] || fail "${skill_dir}: missing agents/openai.yaml"
   grep -Fq "\$${name}" "${skill_dir}/agents/openai.yaml" ||
     fail "${skill_dir}/agents/openai.yaml: default prompt must name \$${name}"
+  # Codex shows short_description in its skill picker and documents 25 to 64 characters for it.
+  short_description="$(sed -n 's/^  short_description: "\(.*\)"$/\1/p' "${skill_dir}/agents/openai.yaml")"
+  [[ "${#short_description}" -ge 25 && "${#short_description}" -le 64 ]] ||
+    fail "${skill_dir}/agents/openai.yaml: short_description must be 25 to 64 characters, got ${#short_description}"
 
   # `setup` and `statusline` are run-once configurators the user enters deliberately, so they
   # stay hidden. Every other skill stays model-invocable: hiding one drops its description from
