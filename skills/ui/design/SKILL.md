@@ -22,8 +22,7 @@ scope whose brief has none loads them itself.
 - Building motion: `animate` on the web, `animate-expo` in Expo. Expo screens add
   `expo-native-ui`. Phone web apps add `mobile-native`.
 - Choosing a frontend library: `pick-ui-library`. Toasts with Sonner: `ask-sonner`.
-- Follow them fully. Their taste is the bar: depth, blur, springs, and motion belong wherever
-  they serve the interface.
+- Follow them fully: their taste is the bar.
 
 ## 2. Study modern products
 
@@ -41,7 +40,8 @@ scope whose brief has none loads them itself.
 ## 3. Show before building
 
 - Variants are optional: unless the user already chose, ask once before building whether they
-  want 2 or 3 to compare. Yes: use the `studio` skill. No: build one and show screenshots.
+  want 2 or 3 to compare in the `studio` skill. If no one can answer, as in a headless run,
+  build one and offer variants in the report.
 - Iterate on the user's notes until they approve.
 - Keep what the user likes. Change only what they flagged, and add states to existing artwork
   rather than redrawing it.
