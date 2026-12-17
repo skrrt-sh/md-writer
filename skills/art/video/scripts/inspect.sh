@@ -84,12 +84,17 @@ for i in $(seq 0 23); do
   at="$(python3 -c "print(${duration} * (${i} + 0.5) / 24)")"
   sample="${work}/sheet-$(printf '%02d' "${i}").jpg"
   # A seek past the last frame's timestamp writes nothing (and fails on newer ffmpeg), so the
-  # sample falls back to the last frame.
+  # sample falls back to the selected stream's last decoded frame, which audio that outlasts the
+  # video can't push out of reach the way a seek from the container's end can.
   ffmpeg -nostdin -v quiet -ss "${at}" -i "${video}" -map "0:${video_index}" -frames:v 1 \
     -vf 'scale=480:-2' -q:v 3 "${sample}" || true
   if [[ ! -s "${sample}" ]]; then
-    ffmpeg -nostdin -v error -y -sseof -1 -i "${video}" -map "0:${video_index}" \
-      -vf 'scale=480:-2' -q:v 3 -update 1 "${sample}" || fail "cannot read a frame at ${at}s"
+    if [[ ! -s "${work}/last.jpg" ]]; then
+      ffmpeg -nostdin -v error -y -i "${video}" -map "0:${video_index}" \
+        -vf 'scale=480:-2' -q:v 3 -update 1 "${work}/last.jpg" || true
+    fi
+    [[ -s "${work}/last.jpg" ]] || fail "cannot read a frame at ${at}s"
+    cp "${work}/last.jpg" "${sample}"
   fi
 done
 ffmpeg -nostdin -v error -y -framerate 1 -i "${work}/sheet-%02d.jpg" \

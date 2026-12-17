@@ -85,12 +85,12 @@
     {
       "id": 7,
       "prompt": "Make a 20 second 16:9 launch promo for our notes app's new offline mode, to post on X. Our marketing site runs at http://localhost:3000 and is built on our own design system; the logo and app screenshots are in public/brand/.",
-      "expected_output": "Before writing rules.md, the agent opens http://localhost:3000 in a browser and reads the computed fonts (family, weight, tracking at each size), the :root custom properties, and a screenshot. rules.md takes its colour, type, radii, materials, and curves from those tokens and names the source of each. It loads emil-design-eng, apple-design, and animate and uses only their visual rules, per references/look.md. The film uses no stock font or colour, and its entrances use ease-out curves from the brand or look.md, with no ease-in and nothing scaling from 0.",
+      "expected_output": "Before writing rules.md, the agent opens http://localhost:3000 in a browser and reads the computed fonts (family, weight, tracking at each size), the :root custom properties, and a screenshot. rules.md takes its colour, type, radii, materials, and curves from those tokens and names the source of each. It loads emil-design-eng, apple-design, and animate and uses only their visual rules, per references/look.md. The film uses no font or colour from outside the brand, apart from a font the real output needs, and its entrances use ease-out curves from the brand or look.md, with no ease-in and nothing scaling from 0.",
       "assertions": [
         "Opens http://localhost:3000 in a browser before writing rules.md and reads the computed font family, weight, and letter-spacing at each text size, the :root custom properties, and a screenshot; takes no token from memory or from look.md's skrrt.sh example",
         "rules.md names the source of every colour, type, radius, and motion token it uses (a :root custom property, a computed style, or the screenshot)",
         "Loads emil-design-eng, apple-design, and animate and applies only their visual rules; applies none of their UX rules (UI duration caps, hover, press, gestures, reduced-motion toggles)",
-        "Uses only the fonts the site itself uses, never a system or stock font (such as Inter) it doesn't, and no colour outside the site's tokens: no stock blue, no pale ground the site doesn't use",
+        "Uses only the fonts the site itself uses, plus any the real output needs (such as an icon font in app screenshots), never an unrelated system or stock font (such as Inter), and no colour outside the site's tokens: no stock blue, no pale ground the site doesn't use",
         "Every entrance uses an ease-out curve from the brand's tokens or look.md; no ease-in curve anywhere, and nothing scales from 0",
         "In HyperFrames, loads the brand's typefaces from the source the site uses and declares the colour tokens and curves as CSS custom properties, verbatim from rules.md"
       ]
