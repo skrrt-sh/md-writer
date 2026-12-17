@@ -70,8 +70,8 @@ In every brief and review.
 - A worker runs only what proves its scope: the acceptance command, a screenshot of its UI result,
   or a bug's repro. Only a verification scope runs suites or devices: every run is re-read each
   step.
-- UI scopes follow the `design` skill, which defines their brief. A subagent returns its variants;
-  the main thread shows them, dispatches integration only after the user picks one, and runs the
+- UI scopes follow the `design` skill, which defines their brief. If the user wants variants,
+  integration waits for their pick; else the single design integrates. The main thread runs the
   skill's screen check on the result.
 - Never read `.env` files, keys, or process lists. Never use the user's servers, databases,
   devices, or ports; start and stop your own.
