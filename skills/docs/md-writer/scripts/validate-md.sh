@@ -102,7 +102,9 @@ if [[ -x "${local_bin}" ]]; then
 elif command -v npx >/dev/null 2>&1; then
   # A sandboxed agent cannot write npm's cache, and npx then fails with a misleading
   # "root-owned files" error. Probe by writing, since the sandbox passes a permission check.
-  npm_cache="${npm_config_cache:-${HOME}/.npm}"
+  # The cache npx will use, from the env and any .npmrc it reads from the plugin directory.
+  npm_cache="$(cd "${plugin_dir}" && npm config get cache 2>/dev/null)" || npm_cache=''
+  [[ -n "${npm_cache}" ]] || npm_cache="${HOME}/.npm"
   mkdir -p "${npm_cache}" 2>/dev/null
   if probe="$(mktemp "${npm_cache}/.write-probe.XXXXXX" 2>/dev/null)"; then
     rm -f "${probe}"

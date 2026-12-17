@@ -74,7 +74,9 @@ while IFS= read -r skill_md; do
   grep -Fq "\$${name}" "${skill_dir}/agents/openai.yaml" ||
     fail "${skill_dir}/agents/openai.yaml: default prompt must name \$${name}"
   # Codex shows short_description in its skill picker and documents 25 to 64 characters for it.
-  short_description="$(sed -n 's/^  short_description: "\(.*\)"$/\1/p' "${skill_dir}/agents/openai.yaml")"
+  # Any indent and quoting style: double, single, or plain.
+  short_description="$(sed -nE "s/^[[:space:]]+short_description:[[:space:]]*//p" "${skill_dir}/agents/openai.yaml" |
+    sed -E "s/[[:space:]]+\$//; s/^\"(.*)\"\$/\1/; s/^'(.*)'\$/\1/")"
   [[ "${#short_description}" -ge 25 && "${#short_description}" -le 64 ]] ||
     fail "${skill_dir}/agents/openai.yaml: short_description must be 25 to 64 characters, got ${#short_description}"
 
