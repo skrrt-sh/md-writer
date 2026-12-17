@@ -22,7 +22,8 @@
         "Takes guidelines from Apple's HIG and top designers' writing, and cites no GOV.UK, NN/g, or Baymard",
         "Reuses the product's existing components and tokens",
         "Uses depth, materials, or motion where the craft skills call for it instead of stripping them out",
-        "Screenshots every changed screen in both themes and at the smallest and largest size before reporting"
+        "Screenshots every changed screen in both themes and at the smallest and largest size before reporting",
+        "Invokes make-interfaces-feel-better before designing and runs its quick review on the changed screens before reporting"
       ]
     },
     {

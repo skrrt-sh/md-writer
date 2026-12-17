@@ -11,15 +11,18 @@ moves, and feels.
 ## 1. Load the craft skills
 
 Invoke each skill below with the Skill tool at its step, once per session, in the main thread.
-They change, so do not work from memory of them. All except `expo-native-ui` come from
+They change, so do not work from memory of them. `make-interfaces-feel-better` comes from
+`jakubkrehel/make-interfaces-feel-better`; all others except `expo-native-ui` come from
 `emilkowalski/skills`. If the Skill tool refuses one as user-only, read its installed `SKILL.md`
-and follow it. If one is missing, say so in the report.
+and follow it. If one is missing, say so in the report. Where they give different values, such as
+the press scale, keep the product's own value, else Emil's.
 
-Together they cost about 20k tokens, so a subagent scope loads none of them. The orchestrator
+Together they cost about 25k tokens, so a subagent scope loads none of them. The orchestrator
 loads them once and writes the rules each UI scope needs into its brief: materials, springs,
 curves, durations, and states. The scope builds from that brief.
 
-- Before designing anything: `emil-design-eng` and `apple-design`.
+- Before designing anything: `emil-design-eng`, `apple-design`, and `make-interfaces-feel-better`
+  for surfaces, type, and icons.
 - Building motion: `animate` on the web, `animate-expo` in Expo. Expo screens add
   `expo-native-ui`. Phone web apps add `mobile-native`.
 - Choosing a frontend library: `pick-ui-library`. Toasts with Sonner: `ask-sonner`.
@@ -68,5 +71,7 @@ curves, durations, and states. The scope builds from that brief.
   sizes once on the integrated result.
 - Step through motion: interrupt it, reverse it, toggle it quickly, and turn on reduced motion.
   For new or reworked motion, run `review-animations` on the code once and fix what it flags.
+- For a new screen or redesign, run `make-interfaces-feel-better`'s quick review on the changed
+  screens once and fix what it flags.
 - Asked to audit a whole app's motion: `improve-animations`, and `find-animation-opportunities`
   for places that should move but don't.
