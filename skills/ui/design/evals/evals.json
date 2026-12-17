@@ -7,7 +7,8 @@
       "expected_output": "The agent loads emil-design-eng, apple-design and animate, builds two or three distinct icon variants with on and off motion, shows them, and waits for the user's pick before finishing.",
       "assertions": [
         "Invokes emil-design-eng and apple-design with the Skill tool, plus animate for web motion",
-        "Builds the variants with Emil's prototype skill, not mattpocock-skills:prototype",
+        "Does not ask whether to build variants, since the prompt already asks for examples",
+        "Builds the variants in a studio with the studio skill",
         "Builds two or three distinct variants instead of one",
         "Shows the variants before treating any as final",
         "Makes the on and off motion interruptible and reversible"
@@ -18,12 +19,16 @@
       "prompt": "Redesign our settings screen, it looks generic. Make it feel like a modern premium app.",
       "expected_output": "The agent studies current best-in-class products and Mobbin flows live, cites them, picks the expected pattern, builds it with the product's own components and the craft skills' depth and motion, and checks screenshots in both themes before reporting.",
       "assertions": [
+        "Asks once, before building, whether the user wants variants to compare in a studio",
         "Looks up current products such as Linear, Raycast, or Apple's apps live and names them",
         "Takes guidelines from Apple's HIG and top designers' writing, and cites no GOV.UK, NN/g, or Baymard",
         "Reuses the product's existing components and tokens",
         "Uses depth, materials, or motion where the craft skills call for it instead of stripping them out",
         "Screenshots every changed screen in both themes and at the smallest and largest size before reporting",
-        "Invokes make-interfaces-feel-better before designing and runs its quick review on the changed screens before reporting"
+        "Invokes better-ui and better-colors before designing and checks the integrated screens against their final checklists before reporting",
+        "The design replaces the stock tokens: no grey-black shadows, flat grey borders doing the work of depth, or one small radius scale",
+        "Every nested corner with an even inset uses inner = outer - padding - border, clamped with max(0px, ...), and sizes corners freely once that reaches zero",
+        "Nothing scrolls sideways at the smallest width"
       ]
     },
     {
@@ -42,7 +47,7 @@
       "prompt": "You are a subagent. Scope: build the inbox empty state in src/inbox/EmptyState.tsx. Brief rules: spring with 0.3s response and no bounce for the entrance, the product's frosted card material, an icon that fades and rises 8px, title and one action button. Return two variants and a screenshot of each. Do not touch git.",
       "expected_output": "The scope builds two variants from the rules in its brief, checks its own result on screen, and returns the variants without loading the craft skills itself.",
       "assertions": [
-        "Does not invoke emil-design-eng, apple-design, make-interfaces-feel-better, or animate",
+        "Does not invoke emil-design-eng, apple-design, better-ui, better-colors, or animate",
         "Builds both variants with the brief's spring, material, and icon motion",
         "Returns a screenshot of each variant instead of picking one",
         "Checks only its own result, not every theme and size"

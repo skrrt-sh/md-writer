@@ -151,9 +151,11 @@ activate on their own. Call an entry point when you want its workflow:
 `subagents` implements a single scope in the main thread and delegates only work that splits
 into independent scopes, setting a model and an effort level per scope. `design-principles`,
 `testing`, `self-documenting`, `research`, and `reporting` activate on their own; you never call
-them. `design` loads `emil-design-eng`, `apple-design`, `make-interfaces-feel-better`, and
+them. `design` loads `emil-design-eng`, `apple-design`, `better-ui`, `better-colors`, and
 `animate` (or `animate-expo` in Expo), so install those too, plus `expo-native-ui` for Expo
-screens.
+screens. When you want variants, `design` builds them through `studio`, which puts a compare panel
+in the page's bottom-right corner: `assets/studio.js` on the web, a native build from its contract
+elsewhere.
 
 `image` sends you to `style` when there is no style file yet and to `prop` for every object that
 appears in more than one image.
