@@ -1,6 +1,6 @@
 ---
 name: style
-description: Turn reference images into a written art style that reproduces their look without attaching them, proven on unrelated subjects with Higgsfield and frozen in a style file. Use when asked to copy this style, make images in the style of these references, define or lock an art style, or give a set of images one look. Not for rendering the final images (`image`), keeping one object identical across images (`prop`), UI design, video generation, or editing real photos.
+description: Turn reference images into a written art style that reproduces their look without attaching them, proven on unrelated subjects with Higgsfield and frozen in a style file. Use when asked to copy this style, make images in the style of these references, define or lock an art style, or give a set of images one look. Not for rendering the final images (`image`), keeping one object identical across images (`prop`), UI design, videos (`video`), or editing real photos.
 ---
 
 # Style

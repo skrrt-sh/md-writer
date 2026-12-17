@@ -1,0 +1,6 @@
+interface:
+  display_name: "Video"
+  short_description: "Product and promo videos in code or with AI, checked per render"
+  default_prompt: "Use $video to make a launch video for this feature."
+policy:
+  allow_implicit_invocation: true

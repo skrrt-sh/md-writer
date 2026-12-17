@@ -66,13 +66,14 @@
     {
       "name": "art",
       "source": "./skills/art",
-      "description": "Consistent image sets with Higgsfield: a written style, props that look identical from every angle, and checked renders.",
+      "description": "Consistent image sets with Higgsfield: a written style, props that look identical from every angle, and checked renders. Premium product and promo videos in code or with AI video models.",
       "category": "workflow",
       "keywords": [
         "art",
         "image-generation",
         "illustration",
-        "higgsfield"
+        "higgsfield",
+        "video"
       ]
     },
     {

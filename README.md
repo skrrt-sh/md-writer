@@ -5,8 +5,8 @@
 <h1 align="center">Skrrt Skills</h1>
 
 <p align="center">
-  Agent skills by skrrt-sh — ship your git work properly. Commits, pull requests and releases,<br>
-  docs, coding discipline, UI design, consistent image sets, and a status line for Claude Code.
+  Agent skills by skrrt-sh. Ship your git work properly: commits, pull requests and releases,<br>
+  docs, coding discipline, UI design, consistent image sets, product videos, and a status line for Claude Code.
 </p>
 
 <p align="center">
@@ -144,6 +144,7 @@ Coding and design are separate tracks. Ask in plain words for ordinary work; the
 activate on their own. Call an entry point when you want its workflow:
 
 | You want to | Call |
+| Make a promo or product video | `/art:video <task>` |
 | --- | --- |
 | Write or fix code in one place | just ask |
 | Build several independent parts in parallel | `/dev:subagents <plan>` |
@@ -260,15 +261,19 @@ UI design, separate from coding. Bucket index: [`skills/ui/`](skills/ui/README.m
 
 ### art
 
-Consistent image sets with the Higgsfield connector, or its CLI as a fallback. Bucket index:
-[`skills/art/`](skills/art/README.md).
+Consistent image sets with the Higgsfield connector, or its CLI as a fallback, and premium product
+videos. Bucket index: [`skills/art/`](skills/art/README.md).
 
 - **[style](skills/art/style/SKILL.md)**: Turn reference images into a written style file, proven
+- **[video](skills/art/video/SKILL.md)**: Write the video's rules, timed beats, and a storyboard
+  first, build it in code (HyperFrames) or with AI shots, then inspect every render: contact
+  sheet, cuts and shot lengths, transition strips, and loudness.
   on unrelated subjects with no images attached, then frozen.
 - **[prop](skills/art/prop/SKILL.md)**: Freeze an object's identity and render a master plus every
   angle, so it looks identical in every image.
 - **[image](skills/art/image/SKILL.md)**: Render the set from the style file and props, two or
   three takes each, check every image on a contact sheet, and re-render misses.
+/video make a 20 second launch video for the new dashboard
 
 ```text
 /style turn these three references into our illustration style
@@ -293,6 +298,8 @@ Terminal look and feel for Claude Code. Bucket index: [`skills/term/`](skills/te
 - [Claude Code](https://docs.anthropic.com/en/docs/claude-code) — any version with plugin
   marketplace support (`claude plugin marketplace`) for the plugin install; v1.0.33+ otherwise
 - `gh` for GitHub remotes, `glab` for GitLab remotes (used by `/pr` and `/release`)
+- For `video`: FFmpeg (`ffmpeg`, `ffprobe`) and `python3` for its inspect script, plus Node.js
+  22.19+ for the HyperFrames code route
 - Node.js 22.20+ — the `npx skills` installer declares `>=22.20.0`, and the `md-writer`
   validator's `markdownlint-cli2` requires `>=22` as of 0.23
 - `python3`, `jq`, and a [Nerd Font](https://www.nerdfonts.com) for `statusline`

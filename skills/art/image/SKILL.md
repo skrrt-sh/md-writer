@@ -1,6 +1,6 @@
 ---
 name: image
-description: Generate a consistent set of images (illustrations, icons, compositions) with Higgsfield from a style file and prop references, and check each before showing it. Owns the render mechanics `style` and `prop` reuse. Use when asked to generate illustrations, icons, or images for a site, app, or deliverable, or to regenerate or fix one. Not for writing a style from references (`style`), making one object identical from every angle (`prop`), UI design, video generation, or editing real photos.
+description: Generate a consistent set of images (illustrations, icons, compositions) with Higgsfield from a style file and prop references, and check each before showing it. Owns the render mechanics `style` and `prop` reuse. Use when asked to generate illustrations, icons, or images for a site, app, or deliverable, or to regenerate or fix one. Not for writing a style from references (`style`), making one object identical from every angle (`prop`), UI design, videos (`video`), or editing real photos.
 allowed-tools: Bash(${CLAUDE_SKILL_DIR}/scripts/render.sh:*)
 ---
 
