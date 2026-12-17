@@ -42,9 +42,9 @@ flowchart TD
 ## Validate
 
 From the target repository, run
-`${CLAUDE_SKILL_DIR}/scripts/validate-md.sh <file.md>` on every changed Markdown file. It may
-rewrite mechanical formatting; re-read a changed file before editing it again. Fix reported
-judgment-based violations and repeat until clean.
+`${CLAUDE_SKILL_DIR}/scripts/validate-md.sh <file.md>` on every changed Markdown file. Run it as
+is: its output lists what is left to fix. It may rewrite mechanical formatting; re-read a changed
+file before editing it again. Fix reported judgment-based violations and repeat until clean.
 
-Read [references/validation.md](references/validation.md) only when validation is skipped, cannot
-start, or reports a violation.
+Read [references/validation.md](references/validation.md) only when validation is skipped or
+cannot start.
