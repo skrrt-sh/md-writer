@@ -1,6 +1,6 @@
 {
   "name": "skrrt",
-  "version": "9.1.0",
+  "version": "10.0.0",
   "description": "Every skrrt skill in one bundle for the skills.sh CLI: git shipping workflow, structured markdown authoring with auto-fixed lint-clean output, subagent orchestration, design principles, testing discipline, self-documenting code, UI design, consistent Higgsfield image sets, premium product and promo videos, and a Claude Code status line. Claude Code installs per bucket instead; see marketplace.json.",
   "author": {
     "name": "skrrt-sh",
