@@ -37,7 +37,8 @@ allowed-tools: Bash(${CLAUDE_SKILL_DIR}/scripts/install-statusline.sh:*)
   the budget it turns red and reads `new session`: the session still works, but it is time to start
   a fresh one. Outside a git repo it carries the `+N -M` tail instead: lines Claude changed in this
   session, so it lives and resets with the context.
-- `5h` and `wk`: rate limit used, with time until reset. Red from 80%.
+- `5h` and `wk`: rate limit used, with time until reset. Red from 80%. With no `5h` limit, `wk` shows
+  one decimal, the most Claude Code reports.
 
 ## Guardrails
 
