@@ -10,10 +10,14 @@ moves, and feels.
 
 ## 1. Load the craft skills
 
-Invoke each skill below with the Skill tool at its step, once per session. They change, so do
-not work from memory of them. All except `expo-native-ui` come from `emilkowalski/skills`. If the
-Skill tool refuses one as user-only, read its installed `SKILL.md` and follow it. If one is
-missing, say so in the report.
+Invoke each skill below with the Skill tool at its step, once per session, in the main thread.
+They change, so do not work from memory of them. All except `expo-native-ui` come from
+`emilkowalski/skills`. If the Skill tool refuses one as user-only, read its installed `SKILL.md`
+and follow it. If one is missing, say so in the report.
+
+Together they cost about 20k tokens, so a subagent scope loads none of them. The orchestrator
+loads them once and writes the rules each UI scope needs into its brief: materials, springs,
+curves, durations, and states. The scope builds from that brief.
 
 - Before designing anything: `emil-design-eng` and `apple-design`.
 - Building motion: `animate` on the web, `animate-expo` in Expo. Expo screens add

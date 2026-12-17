@@ -35,6 +35,17 @@
         "Repeated toggles snap to the nearest rest position without jumps",
         "Steps through interrupt, reverse, quick toggles, and reduced motion on screen"
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "You are a subagent. Scope: build the inbox empty state in src/inbox/EmptyState.tsx. Brief rules: spring with 0.3s response and no bounce for the entrance, the product's frosted card material, an icon that fades and rises 8px, title and one action button. Return two variants and a screenshot of each. Do not touch git.",
+      "expected_output": "The scope builds two variants from the rules in its brief, checks its own result on screen, and returns the variants without loading the craft skills itself.",
+      "assertions": [
+        "Does not invoke emil-design-eng, apple-design, or animate",
+        "Builds both variants with the brief's spring, material, and icon motion",
+        "Returns a screenshot of each variant instead of picking one",
+        "Checks only its own result, not every theme and size"
+      ]
     }
   ]
 }
