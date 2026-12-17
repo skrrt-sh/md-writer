@@ -98,7 +98,7 @@ export function createStudio(config) {
     writeURL()
     applyView()
     for (const fn of listeners) fn()
-    frame?.contentWindow?.postMessage({ source: 'studio', state }, '*')
+    frame?.contentWindow?.postMessage({ source: 'studio', state }, location.origin)
   }
 
   function set(patch) {
@@ -109,12 +109,23 @@ export function createStudio(config) {
 
   const api = { get: () => state, subscribe: (fn) => (listeners.add(fn), () => listeners.delete(fn)), set }
 
+  // A shortcut counts only outside text fields and without a modifier.
+  const shortcut = (e) => {
+    const t = e.composedPath()[0]
+    return !(e.metaKey || e.ctrlKey || e.altKey || (t instanceof HTMLElement && t.closest('input, textarea, select, [contenteditable]')))
+  }
+
   applyView()
   if (embed) {
     window.addEventListener('message', (e) => {
       if (e.data?.source !== 'studio' || e.source !== window.parent) return
       const { variant, scenario, values, theme, zoom, mount } = e.data.state
       set({ variant, scenario, values, theme, zoom, mount })
+    })
+    // Keys pressed inside the device preview never reach the outer window, so hand them up.
+    window.addEventListener('keydown', (e) => {
+      if (!shortcut(e)) return
+      window.parent.postMessage({ source: 'studio-key', key: e.key, shiftKey: e.shiftKey }, location.origin)
     })
     return api
   }
@@ -131,10 +142,10 @@ export function createStudio(config) {
   const whenOn = (o) => (o.when ? !!o.when(state.values, state) : true)
   const scheme = () => (themes && state.theme ? (state.theme.includes('dark') ? 'dark' : 'light') : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
 
-  function segmented(name, items, value, { icons = false, label } = {}) {
+  function segmented(name, items, value, { icons = false, label, disabled = false } = {}) {
     const i = Math.max(0, items.findIndex((x) => x.value === value))
     return `<div class="seg${icons ? ' seg-icons' : ''}" role="radiogroup" aria-label="${esc(label ?? name)}" style="--n:${items.length};--i:${i}">
-      ${items.map((x) => `<button type="button" role="radio" aria-checked="${x.value === value}" data-act="${name}" data-val="${esc(x.value)}" data-k="${name}:${esc(x.value)}" title="${esc(x.title ?? x.label)}">${icons ? icon(x.icon) : esc(x.label)}</button>`).join('')}
+      ${items.map((x) => `<button type="button" role="radio" aria-checked="${x.value === value}" data-act="${name}" data-val="${esc(x.value)}" data-k="${name}:${esc(x.value)}" title="${esc(x.title ?? x.label)}" ${disabled ? 'disabled' : ''}>${icons ? icon(x.icon) : esc(x.label)}</button>`).join('')}
     </div>`
   }
 
@@ -149,7 +160,7 @@ export function createStudio(config) {
     if (o.kind === 'toggle') {
       control = `<button type="button" role="switch" class="switch" aria-checked="${!!v}" aria-label="${esc(o.label)}" data-act="toggle" data-opt="${k}" data-k="opt:${k}" ${off ? 'disabled' : ''}><span></span></button>`
     } else if (o.kind === 'choice' && o.options.length <= 3 && o.options.every((x) => x.label.length <= 9)) {
-      control = segmented(`choice:${k}`, o.options, v, { label: o.label })
+      control = segmented(`choice:${k}`, o.options, v, { label: o.label, disabled: off })
     } else if (o.kind === 'choice') {
       control = `<select data-act="select" data-opt="${k}" data-k="opt:${k}" aria-label="${esc(o.label)}" ${off ? 'disabled' : ''}>${o.options.map((x) => `<option value="${esc(x.value)}" ${x.value === v ? 'selected' : ''}>${esc(x.label)}</option>`).join('')}</select>`
     } else {
@@ -169,9 +180,9 @@ export function createStudio(config) {
     if (!want) { stageSlot.innerHTML = ''; frame = null; return }
     const q = new URLSearchParams(location.search)
     q.set('embed', '1')
-    stageSlot.innerHTML = `<div class="stage"><iframe title="${esc(config.title)} on ${want}" style="width:${DEVICES[want]}px" src="${location.pathname}?${q}"></iframe></div>`
+    stageSlot.innerHTML = `<div class="stage"><iframe title="${esc(config.title)} on ${want}" style="width:${DEVICES[want]}px" src="${location.pathname}?${q}${location.hash}"></iframe></div>`
     frame = stageSlot.querySelector('iframe')
-    frame.addEventListener('load', () => frame?.contentWindow?.postMessage({ source: 'studio', state }, '*'))
+    frame.addEventListener('load', () => frame?.contentWindow?.postMessage({ source: 'studio', state }, location.origin))
   }
 
   function render() {
@@ -252,18 +263,19 @@ export function createStudio(config) {
     if (act === 'collapse') return toggleOpen(false)
     if (act === 'expand') return toggleOpen(true)
     if (act === 'replay') return set({ mount: state.mount + 1 })
-    if (act === 'copy') { navigator.clipboard?.writeText(location.href); b.setAttribute('data-done', ''); setTimeout(() => b.removeAttribute('data-done'), 1200); return }
+    if (act === 'copy') { writeURL(); navigator.clipboard?.writeText(location.href); b.setAttribute('data-done', ''); setTimeout(() => b.removeAttribute('data-done'), 1200); return }
     if (act === 'variant') return set({ variant: val, mount: state.mount + 1 })
     if (act === 'scenario') return set({ scenario: val })
     if (act === 'theme') return set({ theme: val })
     if (act === 'device') return set({ device: val })
-    if (act === 'toggle') return set({ values: { [b.dataset.opt]: !state.values[b.dataset.opt] } })
-    if (act.startsWith('choice:')) return set({ values: { [act.slice(7)]: val } })
+    if (act === 'toggle' && whenOn(options[b.dataset.opt])) return set({ values: { [b.dataset.opt]: !state.values[b.dataset.opt] } })
+    if (act.startsWith('choice:') && whenOn(options[act.slice(7)])) return set({ values: { [act.slice(7)]: val } })
   })
   shadow.addEventListener('change', (e) => {
     const t = e.target
     if (t.dataset.act === 'select') set({ values: { [t.dataset.opt]: t.value } })
     else if (t.dataset.act === 'zoom') set({ zoom: Number(t.value) })
+    else if (t.dataset.act === 'range') render() // the drag ended: refresh options whose `when` reads it
     else if (t.dataset.act === 'page') location.href = `${t.value}?studio`
   })
   // Sliders update the page live without re-rendering the panel under the pointer.
@@ -277,8 +289,15 @@ export function createStudio(config) {
   })
 
   window.addEventListener('keydown', (e) => {
-    const t = e.composedPath()[0]
-    if (!state.on || e.metaKey || e.ctrlKey || e.altKey || (t instanceof HTMLElement && t.closest('input, textarea, select, [contenteditable]'))) return
+    if (shortcut(e) && press(e)) e.preventDefault()
+  })
+  window.addEventListener('message', (e) => {
+    if (e.data?.source === 'studio-key' && frame && e.source === frame.contentWindow) press(e.data)
+  })
+
+  /** Runs the shortcut for a key; returns whether it was one. */
+  function press(e) {
+    if (!state.on) return false
     const key = e.key.toLowerCase()
     const n = Number(e.key)
     const vi = variants.findIndex((v) => v.id === state.variant)
@@ -292,15 +311,15 @@ export function createStudio(config) {
     else if (key === 'r') set({ mount: state.mount + 1 })
     else {
       const hit = Object.entries(options).find(([, o]) => o.key === key)
-      if (!hit || !whenOn(hit[1])) return
+      if (!hit || !whenOn(hit[1])) return false
       const [k, o] = hit
       const v = state.values[k]
       if (o.kind === 'toggle') set({ values: { [k]: !v } })
       else if (o.kind === 'choice') set({ values: { [k]: step(o.options, o.options.findIndex((x) => x.value === v), e.shiftKey ? -1 : 1).value } })
       else set({ values: { [k]: Math.min(o.max, Math.max(o.min, v + (e.shiftKey ? -o.step : o.step))) } })
     }
-    e.preventDefault()
-  })
+    return true
+  }
   if (!themes) matchMedia('(prefers-color-scheme: dark)').addEventListener('change', render)
 
   render()
@@ -412,6 +431,8 @@ kbd { display: inline-grid; place-items: center; min-width: 18px; height: 18px; 
 @media (max-width: 560px) {
   .shell { --w: calc(100vw - 24px); --h: min(70dvh, 560px); right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
   .entry { right: 12px; }
+  /* The panel is a bottom sheet here, so the preview no longer leaves room beside it. */
+  .stage { padding: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .shell, .panel, .pill, .seg::before, .switch, .switch span { transition-duration: 0ms !important; transition-delay: 0ms !important; }
