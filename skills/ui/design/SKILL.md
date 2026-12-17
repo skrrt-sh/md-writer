@@ -19,7 +19,8 @@ the press scale, keep the product's own value, else Emil's.
 
 Together they cost about 25k tokens, so a subagent scope loads none of them. The orchestrator
 loads them once and writes the rules each UI scope needs into its brief: materials, springs,
-curves, durations, and states. The scope builds from that brief.
+curves, durations, and states. The scope builds from that brief; a brief with none loads them
+itself.
 
 - Before designing anything: `emil-design-eng`, `apple-design`, and `make-interfaces-feel-better`
   for surfaces, type, and icons.
@@ -71,7 +72,7 @@ curves, durations, and states. The scope builds from that brief.
   sizes once on the integrated result.
 - Step through motion: interrupt it, reverse it, toggle it quickly, and turn on reduced motion.
   For new or reworked motion, run `review-animations` on the code once and fix what it flags.
-- For a new screen or redesign, run `make-interfaces-feel-better`'s quick review on the changed
-  screens once and fix what it flags.
+- For a new screen or redesign, the main thread runs `make-interfaces-feel-better`'s quick review
+  once on the changed screens, after integrating any scopes, and fixes what it flags.
 - Asked to audit a whole app's motion: `improve-animations`, and `find-animation-opportunities`
   for places that should move but don't.
