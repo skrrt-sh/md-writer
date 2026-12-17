@@ -3,5 +3,4 @@ node_modules/
 .claude/
 .agents/*
 !.agents/ship.md
-md-writer-workspace/
-ship-workspace/
+*-workspace/

@@ -1,0 +1,23 @@
+[
+  {"query": "make a 30 second launch video for our new billing feature", "should_trigger": true},
+  {"query": "build a promo video for the app store listing from our screenshots", "should_trigger": true},
+  {"query": "create a product video for the landing page hero, Apple style", "should_trigger": true},
+  {"query": "make a vertical 9:16 social clip announcing v3", "should_trigger": true},
+  {"query": "this promo video feels cheap, review it and tell me what to fix", "should_trigger": true},
+  {"query": "generate an AI video of our sneaker on a rooftop at sunset for an ad", "should_trigger": true},
+  {"query": "make a motion graphic explaining our three pricing tiers", "should_trigger": true},
+  {"query": "pick music for the feature video and cut it to the beat", "should_trigger": true},
+  {"query": "re-edit the launch video so the transitions stop jumping", "should_trigger": true},
+  {"query": "turn these product shots into a 15 second teaser with hyperframes", "should_trigger": true},
+  {"query": "generate the six feature illustrations for the landing page", "should_trigger": false},
+  {"query": "make 12 icons for the settings screen", "should_trigger": false},
+  {"query": "turn these reference images into a style file for our art", "should_trigger": false},
+  {"query": "keep the red backpack identical in every image", "should_trigger": false},
+  {"query": "render the mascot from every angle for a turnaround sheet", "should_trigger": false},
+  {"query": "add an entrance animation to the modal in our app", "should_trigger": false},
+  {"query": "make the sidebar collapse with a smoother spring", "should_trigger": false},
+  {"query": "show a toast when the file finishes uploading", "should_trigger": false},
+  {"query": "install the skrrt status line in claude code", "should_trigger": false},
+  {"query": "commit the new video assets with a conventional message", "should_trigger": false},
+  {"query": "redesign the pricing page, it looks generic", "should_trigger": false}
+]

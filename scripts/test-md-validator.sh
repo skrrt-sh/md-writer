@@ -44,4 +44,16 @@ if ! "${validator}" "${test_dir}/pkg/readme.md" >/dev/null 2>&1; then
   exit 1
 fi
 
+# An installed copy has no node_modules, so it runs through npx. A sandboxed agent cannot
+# write npm's cache; the validator must still lint.
+rsync -a --exclude node_modules "${repo_root}/skills/docs/md-writer/" "${test_dir}/installed/"
+mkdir "${test_dir}/locked"
+chmod 555 "${test_dir}/locked"
+printf '# Guide\n\nText.\n' > "${test_dir}/sandboxed.md"
+if ! npm_config_cache="${test_dir}/locked/cache" CLAUDE_SKILL_DIR="${test_dir}/installed" \
+  "${test_dir}/installed/scripts/validate-md.sh" "${test_dir}/sandboxed.md" >/dev/null 2>&1; then
+  printf 'validator failed when the npm cache was not writable\n' >&2
+  exit 1
+fi
+
 printf 'markdown validator tests passed\n'

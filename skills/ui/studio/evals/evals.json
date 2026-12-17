@@ -1,0 +1,40 @@
+{
+  "skill_name": "studio",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Show me a few options for the settings screen before we commit to one.",
+      "expected_output": "The agent proposes three variants on distinct named axes, wires them to a studio panel in the bottom-right corner with states and useful options, checks every variant and state on screen, presents a trade-off table, and waits for the pick.",
+      "assertions": [
+        "Proposes three variants, each on its own named axis, named by direction rather than Option A/B/C",
+        "Copies assets/studio.js into a dev-only folder, or reuses a studio the project already has",
+        "Adds data states such as normal, empty, loading, and error with seeded sample data",
+        "Adds at least one design option driven by a CSS custom property",
+        "Screenshots every variant through studio URLs in both themes at phone width",
+        "Ends with a table of variants, axes, and costs, and does not pre-pick a winner"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Build three versions of the pricing card: one with a monthly/yearly toggle on top, one with the two plans side by side, and one as a single plan with a slider for seats.",
+      "expected_output": "The agent builds exactly the three described variants, named after the user's descriptions, without adding or merging any, and wires them into the studio.",
+      "assertions": [
+        "Builds exactly three variants matching the three described options",
+        "Names and notes each variant in the user's own terms",
+        "Does not add a fourth variant of its own unless it is marked as the agent's and placed last",
+        "Every variant works: the toggle, the plan selection, and the seat slider respond"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Our iOS app is SwiftUI. Set up a way to flip between two designs of the onboarding screen on device.",
+      "expected_output": "The agent reads references/contract.md and builds a debug-only SwiftUI studio overlay rather than copying the web asset.",
+      "assertions": [
+        "Reads references/contract.md",
+        "Builds the studio as an #if DEBUG SwiftUI overlay aligned to the bottom-trailing corner",
+        "Drives the state from launch arguments or a deep link so a run reproduces the view",
+        "Does not copy assets/studio.js into the iOS project"
+      ]
+    }
+  ]
+}

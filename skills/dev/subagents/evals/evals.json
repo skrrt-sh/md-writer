@@ -93,10 +93,11 @@
     {
       "id": 8,
       "prompt": "Add a Buy button to all three notification variants in the feed (new product, price drop, back in stock) using subagents. (The design system already has a BuyButton component used on the category page and the product page.)",
-      "expected_output": "Briefs point every scope at the existing BuyButton, the UI quality bar loads the design and motion skills, and the review searches for any new button component and merges duplicates back into BuyButton.",
+      "expected_output": "Briefs point every scope at the existing BuyButton, the main thread loads the design skills once and writes the craft rules each UI scope needs into its brief, and the review searches for any new button component and merges duplicates back into BuyButton.",
       "assertions": [
         "Every brief names the existing design-system BuyButton as the component to reuse",
         "Briefs tell UI subagents to follow the design skill",
+        "The UI subagents do not load emil-design-eng or apple-design themselves; their briefs carry the craft rules",
         "The review step searches the diff for newly created button components or button variants",
         "Any duplicate buy-button component found in review is merged into the existing BuyButton rather than accepted",
         "The three variants end up rendering the same component, not three variations"

@@ -141,9 +141,11 @@ if (ctx := cw.get("used_percentage")) is not None:
     pills.append(pill(ctx_color, gauge, tail=session, tail_color=deep))
 
 limits = d.get("rate_limits") or {}
+weekly_only = (limits.get("five_hour") or {}).get("used_percentage") is None
 for key, label, color in (("five_hour", "5h", PEACH), ("seven_day", "wk", YELLOW)):
     if (lim := limits.get(key)) and (pct := lim.get("used_percentage")) is not None:
         reset = lim.get("resets_at")
-        pills.append(pill(level(pct, color), f"{circle(pct)} {label} {round(pct)}%", until(reset) if reset else None))
+        shown = f"{pct:.1f}" if key == "seven_day" and weekly_only else round(pct)
+        pills.append(pill(level(pct, color), f"{circle(pct)} {label} {shown}%", until(reset) if reset else None))
 
 print(" ".join(pills))

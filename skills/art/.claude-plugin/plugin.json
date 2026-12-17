@@ -1,7 +1,7 @@
 {
   "name": "art",
   "version": "1.0.0",
-  "description": "Consistent image sets with Higgsfield: a written style, props that look identical from every angle, and checked renders.",
+  "description": "Consistent image sets with Higgsfield: a written style, props that look identical from every angle, and checked renders. Premium product and promo videos in code or with AI video models.",
   "author": {
     "name": "skrrt-sh",
     "url": "https://github.com/skrrt-sh"
@@ -15,11 +15,13 @@
     "illustration",
     "icons",
     "higgsfield",
-    "nano-banana"
+    "nano-banana",
+    "video"
   ],
   "skills": [
     "./image",
     "./prop",
-    "./style"
+    "./style",
+    "./video"
   ]
 }

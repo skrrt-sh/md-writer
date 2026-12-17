@@ -1,0 +1,6 @@
+interface:
+  display_name: "Studio"
+  short_description: "Compare design variants live in a corner studio panel"
+  default_prompt: "Use $studio to build variants of this screen and a studio to compare them."
+policy:
+  allow_implicit_invocation: true

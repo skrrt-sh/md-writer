@@ -1,6 +1,7 @@
 ---
 name: statusline
 description: Install the skrrt Claude Code status line, a Catppuccin Mocha pill bar showing model, folder, git branch, lines changed, context use, and the 5-hour and weekly rate limits. Use when the user asks to install, set up, update, or restore the skrrt status line.
+disable-model-invocation: true
 allowed-tools: Bash(${CLAUDE_SKILL_DIR}/scripts/install-statusline.sh:*)
 ---
 
@@ -37,10 +38,11 @@ allowed-tools: Bash(${CLAUDE_SKILL_DIR}/scripts/install-statusline.sh:*)
   the budget it turns red and reads `new session`: the session still works, but it is time to start
   a fresh one. Outside a git repo it carries the `+N -M` tail instead: lines Claude changed in this
   session, so it lives and resets with the context.
-- `5h` and `wk`: rate limit used, with time until reset. Red from 80%.
+- `5h` and `wk`: rate limit used, with time until reset. Red from 80%. With no `5h` limit, `wk` shows
+  one decimal, the most Claude Code reports.
 
 ## Guardrails
 
-- Install only when asked. To change colors or segments, edit the installed script, not the asset,
-  unless the user is changing this skill.
+- To change colors or segments, edit the installed script, not the asset, unless the user is
+  changing this skill.
 - On a missing `python3` or `jq`, report the error and stop; do not edit `settings.json` by hand.

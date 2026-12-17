@@ -20,7 +20,7 @@ Use the forge that owns the remote: `gh` for GitHub, `glab` for GitLab.
    `${CLAUDE_SKILL_DIR}/scripts/detect-forge-cli.sh`. Continue only when it prints
    `STATUS=ok`; otherwise report its status and stop.
 4. Look up any open request for the current branch. If one exists and the user asked only to
-   revise its title or body, go straight to step 8 — a metadata-only edit must not fetch, rebase,
+   revise its title or body, go straight to step 8: a metadata-only edit must not fetch, rebase,
    or push, and it keeps the request's existing source and target branches.
 5. Confirm the worktree has no uncommitted changes that should be part of the review, then fetch
    the target branch. Under GitHub Flow or Trunk-Based Development:

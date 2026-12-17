@@ -100,6 +100,18 @@ if [[ -x "${local_bin}" ]]; then
   result="$(cd "${plugin_dir}" && "${local_bin}" --fix --config "${config}" "${file_path}" 2>&1)"
   lint_exit=$?
 elif command -v npx >/dev/null 2>&1; then
+  # A sandboxed agent cannot write npm's cache, and npx then fails with a misleading
+  # "root-owned files" error. Probe by writing, since the sandbox passes a permission check.
+  # The cache npx will use, from the env and any .npmrc it reads from the plugin directory.
+  npm_cache="$(cd "${plugin_dir}" && npm config get cache 2>/dev/null)" || npm_cache=''
+  [[ -n "${npm_cache}" ]] || npm_cache="${HOME}/.npm"
+  mkdir -p "${npm_cache}" 2>/dev/null
+  if probe="$(mktemp "${npm_cache}/.write-probe.XXXXXX" 2>/dev/null)"; then
+    rm -f "${probe}"
+  else
+    [[ -n "${cleanup_dir}" ]] || cleanup_dir="$(mktemp -d)"
+    export npm_config_cache="${cleanup_dir}/npm-cache"
+  fi
   result="$(cd "${plugin_dir}" && npx --yes "markdownlint-cli2@${markdownlint_version}" --fix --config "${config}" "${file_path}" 2>&1)"
   lint_exit=$?
 else

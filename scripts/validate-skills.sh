@@ -73,19 +73,25 @@ while IFS= read -r skill_md; do
   [[ -f "${skill_dir}/agents/openai.yaml" ]] || fail "${skill_dir}: missing agents/openai.yaml"
   grep -Fq "\$${name}" "${skill_dir}/agents/openai.yaml" ||
     fail "${skill_dir}/agents/openai.yaml: default prompt must name \$${name}"
+  # Codex shows short_description in its skill picker and documents 25 to 64 characters for it.
+  # Any indent and quoting style: double, single, or plain.
+  short_description="$(sed -nE "s/^[[:space:]]+short_description:[[:space:]]*//p" "${skill_dir}/agents/openai.yaml" |
+    sed -E "s/[[:space:]]+\$//; s/^\"(.*)\"\$/\1/; s/^'(.*)'\$/\1/")"
+  [[ "${#short_description}" -ge 25 && "${#short_description}" -le 64 ]] ||
+    fail "${skill_dir}/agents/openai.yaml: short_description must be 25 to 64 characters, got ${#short_description}"
 
-  # `setup` is a run-once configurator the user enters deliberately, so it stays hidden. Every
-  # other skill stays model-invocable: hiding one drops its description from the agent's
-  # context, so the agent runs the raw git or forge command instead of the governed workflow.
-  # Side effects are gated at the permission layer (templates/claude-settings.json).
-  if [[ "${name}" == 'setup' ]]; then
+  # `setup` and `statusline` are run-once configurators the user enters deliberately, so they
+  # stay hidden. Every other skill stays model-invocable: hiding one drops its description from
+  # the agent's context, so the agent runs the raw git or forge command instead of the governed
+  # workflow. Side effects are gated at the permission layer (templates/claude-settings.json).
+  if [[ "${name}" == 'setup' || "${name}" == 'statusline' ]]; then
     grep -Fq 'disable-model-invocation: true' "${skill_md}" ||
-      fail "${skill_md}: setup must stay explicit-only"
+      fail "${skill_md}: ${name} must stay explicit-only"
     grep -Fq 'allow_implicit_invocation: false' "${skill_dir}/agents/openai.yaml" ||
-      fail "${skill_dir}/agents/openai.yaml: setup must stay explicit-only"
+      fail "${skill_dir}/agents/openai.yaml: ${name} must stay explicit-only"
   else
     if sed -n "2,$((closing_line - 1))p" "${skill_md}" | grep -q '^disable-model-invocation:'; then
-      fail "${skill_md}: only setup may be hidden from the model"
+      fail "${skill_md}: only setup and statusline may be hidden from the model"
     fi
     grep -Fq 'allow_implicit_invocation: true' "${skill_dir}/agents/openai.yaml" ||
       fail "${skill_dir}/agents/openai.yaml: skills must allow implicit invocation"

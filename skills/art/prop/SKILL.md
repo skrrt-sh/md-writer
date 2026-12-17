@@ -1,6 +1,6 @@
 ---
 name: prop
-description: Build a prop, an object that must look identical (shape, colours, material, marks) in every image of a set, rendered with Higgsfield as a master plus every angle for `image` to attach. Use when asked to keep an object or character the same in every image, render it from all angles, make a turnaround or reference sheet for an object, or add a colour or open/closed variant. Not for writing a style (`style`), generating final illustrations (`image`), UI design, video generation, or editing real photos.
+description: Build a prop, an object that must look identical (shape, colours, material, marks) in every image of a set, rendered with Higgsfield as a master plus every angle for `image` to attach. Use when asked to keep an object or character the same in every image, render it from all angles, make a turnaround or reference sheet for an object, or add a colour or open/closed variant. Not for writing a style (`style`), generating final illustrations (`image`), UI design, videos (`video`), or editing real photos.
 ---
 
 # Prop

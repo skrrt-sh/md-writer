@@ -4,7 +4,7 @@
     "name": "skrrt-sh",
     "url": "https://github.com/skrrt-sh"
   },
-  "description": "Skrrt agent skills as installable Claude Code plugins — one plugin per bucket.",
+  "description": "Skrrt agent skills as installable Claude Code plugins, one plugin per bucket.",
   "renames": {
     "skrrt": "ship"
   },
@@ -25,13 +25,12 @@
     {
       "name": "docs",
       "source": "./skills/docs",
-      "description": "Documentation authoring — structured markdown with YAML frontmatter, Mermaid diagrams, and auto-fixed lint-clean output.",
+      "description": "Documentation authoring: the README, architecture, decisions, and plan docs with Mermaid diagrams and auto-fixed, lint-clean Markdown.",
       "category": "workflow",
       "keywords": [
         "markdown",
         "documentation",
         "mermaid",
-        "knowledge-base",
         "markdownlint"
       ]
     },
@@ -54,7 +53,7 @@
     {
       "name": "ui",
       "source": "./skills/ui",
-      "description": "One design skill on top of Emil Kowalski's and Apple's design skills: modern references, variants, and on-screen checks.",
+      "description": "Design and studio skills on top of Emil Kowalski's and Apple's design skills: modern references, live variant comparison, and on-screen checks.",
       "category": "workflow",
       "keywords": [
         "ui",
@@ -66,13 +65,14 @@
     {
       "name": "art",
       "source": "./skills/art",
-      "description": "Consistent image sets with Higgsfield: a written style, props that look identical from every angle, and checked renders.",
+      "description": "Consistent image sets with Higgsfield: a written style, props that look identical from every angle, and checked renders. Premium product and promo videos in code or with AI video models.",
       "category": "workflow",
       "keywords": [
         "art",
         "image-generation",
         "illustration",
-        "higgsfield"
+        "higgsfield",
+        "video"
       ]
     },
     {

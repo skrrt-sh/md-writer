@@ -1,7 +1,7 @@
 {
   "name": "skrrt",
-  "version": "9.0.0",
-  "description": "Every skrrt skill in one bundle for the skills.sh CLI: git shipping workflow, structured markdown authoring with auto-fixed lint-clean output, subagent orchestration, design principles, testing discipline, self-documenting code, UI design, consistent Higgsfield image sets, and a Claude Code status line. Claude Code installs per bucket instead; see marketplace.json.",
+  "version": "9.1.0",
+  "description": "Every skrrt skill in one bundle for the skills.sh CLI: git shipping workflow, structured markdown authoring with auto-fixed lint-clean output, subagent orchestration, design principles, testing discipline, self-documenting code, UI design, consistent Higgsfield image sets, premium product and promo videos, and a Claude Code status line. Claude Code installs per bucket instead; see marketplace.json.",
   "author": {
     "name": "skrrt-sh",
     "url": "https://github.com/skrrt-sh"
@@ -21,7 +21,8 @@
     "subagents",
     "comments",
     "documentation",
-    "image-generation"
+    "image-generation",
+    "video"
   ],
   "skills": [
     "./skills/ship/commit",
@@ -37,9 +38,11 @@
     "./skills/dev/research",
     "./skills/dev/reporting",
     "./skills/ui/design",
+    "./skills/ui/studio",
     "./skills/art/image",
     "./skills/art/prop",
     "./skills/art/style",
+    "./skills/art/video",
     "./skills/term/statusline"
   ]
 }

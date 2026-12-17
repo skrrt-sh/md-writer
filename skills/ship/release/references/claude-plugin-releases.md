@@ -3,7 +3,7 @@
 Use this branch only when the repository contains `.claude-plugin/plugin.json`.
 
 Repository policy wins on tag format. When `.agents/ship.md` defines a tag shape, follow it and
-ignore the defaults below — they describe what `claude plugin tag` produces for a repository that
+ignore the defaults below: they describe what `claude plugin tag` produces for a repository that
 has not made its own choice.
 
 ## Single-plugin repository
@@ -24,8 +24,8 @@ repo-wide version. For the selected plugin:
 4. Create the tag in the format the repository requires, then push it.
 5. Create one forge release for the plugin tag.
 
-`claude plugin tag` emits only `<plugin-name>--vX.Y.Z` and has no format option. Use it — with
-`--dry-run` first — when that is the repository's format. When the repository defines another
+`claude plugin tag` emits only `<plugin-name>--vX.Y.Z` and has no format option. Use it, with
+`--dry-run` first, when that is the repository's format. When the repository defines another
 shape, tag with `git tag -a` instead and take over the check the command performed: the plugin's
 `plugin.json` version and its marketplace entry must agree with the tag before it is pushed.
 

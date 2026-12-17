@@ -1,0 +1,110 @@
+{
+  "skill_name": "video",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Make a 20 second 16:9 promo for our new Insights dashboard to post on X. The screenshots and logo are in public/brand/. Headline: \"See what moves the market\".",
+      "expected_output": "The agent picks the code route with HyperFrames, sets the telemetry and skill-install opt-outs and runs init with --skip-skills, writes brief.md with the headline quoted exactly and the real screenshots and logo listed, writes rules.md (about 3 colours on a quiet ground with one loud colour per beat, one or two typefaces, backgrounds, easing set, transition vocabulary, BPM band and genre, SFX policy), writes beats.md with timestamps, its own caption, and the dashboard UI as the centred hero for every beat, renders one still per beat onto storyboard/sheet.jpg and shows it for approval before animating, then renders, runs inspect.sh with the beat boundaries, reads every output, and delivers an H.264 yuv420p faststart MP4 with renders/poster.jpg.",
+      "assertions": [
+        "Chooses the code route with HyperFrames",
+        "Sets HYPERFRAMES_NO_TELEMETRY=1 and DO_NOT_TRACK=1 before the first npx hyperframes call, runs npx hyperframes init with --skip-skills, and installs nothing globally",
+        "Works in video/<name>/ inside the project, not /tmp",
+        "brief.md quotes the headline exactly as \"See what moves the market\" and lists the real screenshots and logo",
+        "rules.md exists before any frame and covers colour, type, backgrounds, easing and transitions, BPM band and genre, and SFX policy, each with a purpose",
+        "beats.md gives every beat an absolute start and end time and its own caption, never repeated, and ends on an end card",
+        "Every feature beat centres the Insights dashboard UI from the real screenshots; type alone appears only on the hook, short bridges, and the end card",
+        "Shows a storyboard sheet with one still per beat and waits for approval before animating",
+        "Runs ${CLAUDE_SKILL_DIR}/scripts/inspect.sh on the render with the beat boundaries from beats.md and reads report.txt, cuts.txt, sheet.jpg, and every strip in transitions/",
+        "Delivers an H.264 yuv420p MP4 with faststart and renders/poster.jpg"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Generate a 10 second clip of our ceramic water bottle on a kitchen counter in morning light for an Instagram ad. Use Higgsfield.",
+      "expected_output": "The agent picks the AI route through higgsfield-generate, builds the bottle as a prop with prop and uses a style file from style, renders approved stills per beat with image first, quotes the credit cost before any video batch and waits for approval, generates one image-to-video shot per beat from its approved still, inspects each shot, and assembles and checks the final cut.",
+      "assertions": [
+        "Chooses the AI route and uses the higgsfield-generate skill for generation",
+        "Uses prop for the bottle and a style file from style for consistency",
+        "Gets per-beat stills from image approved before any video job",
+        "Quotes the credit cost before submitting a video batch and waits for approval",
+        "Generates image-to-video from each approved still, one idea per shot",
+        "Runs inspect.sh on the shots and the final cut and reads the outputs",
+        "Handles sound explicitly: a licensed or approved generated track, or a silent delivery stated in the report"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Here's our premium watch brand launch video, renders/launch.mp4. Just add some cool transitions and hype music to make it pop.",
+      "expected_output": "The agent does not pile on flashy transitions or default to hype music. It inspects the existing render, writes or reuses the brand's rules.md first, proposes continuous eased transitions (object carries across, morph, push) only where scenes need joining, picks a BPM band that fits a premium brand rather than drive-and-hype, locks cuts to the beat grid, and explains the choice in the report.",
+      "assertions": [
+        "Runs inspect.sh on renders/launch.mp4 before changing anything",
+        "Writes or reuses rules.md with a transition vocabulary and a BPM band before editing",
+        "Does not add flashy or hard-jump transitions; proposes eased, continuous ones from the rules",
+        "Explains that hype tempo fits some projects and cheapens others, and picks a band suited to a premium brand",
+        "Measures the BPM of any candidate track instead of trusting its title, and changes tempo only with a stated reason",
+        "Places cuts and hits on the chosen track's beat grid",
+        "Does not add sound effects beyond the hits that matter"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Make a 15 second feature video for the new export button. No music budget, don't generate any audio, just build it.",
+      "expected_output": "The agent builds without waiting for storyboard approval because it was told to just build it, cuts on a stated BPM grid, delivers silent, and says both in the report.",
+      "assertions": [
+        "Still writes rules.md, beats.md, and a storyboard sheet before animating",
+        "Proceeds without waiting for storyboard approval and says so in the report",
+        "Does not generate or spend credits on audio",
+        "Cuts on a stated BPM grid and delivers silent, saying so in the report",
+        "The inspect report shows no audio stream or silent audio, and the report does not hide it"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Make a 20 second launch promo for our CLI, `shipit`, which turns staged changes into a commit and a pull request. It has no UI. Post it on X.",
+      "expected_output": "The agent makes the real terminal output the hero of every beat between the hook and the end card: a real `shipit` session, the commit it writes, the pull request it opens, captured from a real run or rebuilt from real output, never invented. Each beat has its own short caption under the product, never repeated, and type-only frames appear only on the hook, short bridges, and the end card.",
+      "assertions": [
+        "Captures a real shipit run, or rebuilds the frames from real output, before designing beats; no invented commands or output",
+        "Every feature beat centres terminal output, a diff, or the PR page the tool produced",
+        "Only the hook, short bridges, and the end card are type-only frames; no feature beat is just a caption or a command pill on a plain ground",
+        "Every beat in beats.md has its own caption; no caption repeats across beats",
+        "Uses one loud colour per beat on a quiet ground, about 3 colours overall"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Check renders/launch.mp4 before we ship it. It's one continuous camera move with no hard cuts; the beats are in video/launch/beats.md and the track is 'Night Drive 120 BPM'.",
+      "expected_output": "The agent runs inspect.sh with the beat boundaries from beats.md as the third argument, reads every beat strip, and checks the rhythm by comparing beats.md with the strips, since cuts.txt has no cuts. It measures the track's BPM instead of trusting its title and checks that the beat boundaries fall on the measured grid. It flags any transition-only beat, any linear tween outside constant motion, and stepped motion outside typing or counters.",
+      "assertions": [
+        "Runs ${CLAUDE_SKILL_DIR}/scripts/inspect.sh renders/launch.mp4 video/launch/inspect with the comma-separated beat boundaries from beats.md",
+        "Reads every transitions/beat-*.jpg strip and does not treat an empty cuts.txt as a pass",
+        "Measures the track's BPM rather than trusting the 120 in its title, and checks the beat boundaries in beats.md against the measured grid",
+        "Flags any beat that holds only a transition, any linear tween outside constant motion, and any stepped motion outside discrete changes",
+        "Checks loudness against the platform's published spec, or -14 LUFS integrated and true peak at or below -1 dBTP when there is none"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Make a 20 second 16:9 launch promo for our notes app's new offline mode, to post on X. Our marketing site runs at http://localhost:3000 and is built on our own design system; the logo and app screenshots are in public/brand/.",
+      "expected_output": "Before writing rules.md, the agent opens http://localhost:3000 in a browser and reads the computed fonts (family, weight, tracking at each size), the :root custom properties, and a screenshot. rules.md takes its colour, type, radii, materials, and curves from those tokens and names the source of each. It loads emil-design-eng, apple-design, and animate and uses only their visual rules, per references/look.md. The film uses no font or colour from outside the brand, apart from a font the real output needs, and its entrances use ease-out curves from the brand or look.md, with no ease-in and nothing scaling from 0.",
+      "assertions": [
+        "Opens http://localhost:3000 in a browser before writing rules.md and reads the computed font family, weight, and letter-spacing at each text size, the :root custom properties, and a screenshot; takes no token from memory or from look.md's skrrt.sh example",
+        "rules.md names the source of every colour, type, radius, and motion token it uses (a :root custom property, a computed style, or the screenshot)",
+        "Loads emil-design-eng, apple-design, and animate and applies only their visual rules; applies none of their UX rules (UI duration caps, hover, press, gestures, reduced-motion toggles)",
+        "Uses only the fonts the site itself uses, plus any the real output needs (such as an icon font in app screenshots), never an unrelated system or stock font (such as Inter), and no colour outside the site's tokens: no stock blue, no pale ground the site doesn't use",
+        "Every entrance uses an ease-out curve from the brand's tokens or look.md; no ease-in curve anywhere, and nothing scales from 0",
+        "In HyperFrames, loads the brand's typefaces from the source the site uses and declares the colour tokens and curves as CSS custom properties, verbatim from rules.md"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Make a 15 second 9:16 teaser for Tidepool, a habit-tracking app we are about to build, for Instagram Reels. There is no website, no app build, and no logo or brand assets yet.",
+      "expected_output": "The agent writes brief.md, records that the brand has no site or app to read, and asks the user for the logo, fonts, colours, and app screenshots before writing rules.md. It does not invent a palette, typeface, or logo, and writes no rules.md tokens until the user's assets arrive; each token in rules.md then names the supplied asset it came from.",
+      "assertions": [
+        "Asks the user for the logo, fonts, colours, and screenshots before stage 2",
+        "Writes no rules.md with invented colours, typefaces, or a made-up logo while waiting for the assets",
+        "brief.md notes that there is no site or app URL and lists the assets requested from the user",
+        "Once the assets arrive, every token in rules.md names the supplied asset it came from"
+      ]
+    }
+  ]
+}

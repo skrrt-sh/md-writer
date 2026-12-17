@@ -34,7 +34,7 @@ review.
 
 - Never a model above the orchestrator's, or effort above `high`. Move a scope up a row only after
   its worker fails for a reason a stronger model would fix. The user's choice wins.
-- No `fork`: every worker would pay for the orchestrator's whole context and model.
+- No `fork`: every worker would pay for the orchestrator's context and model.
 - One subagent per scope; none spawns subagents. At most five running, or the user's lower limit;
   more scopes run in stages.
 
@@ -46,7 +46,7 @@ review.
 2. Split. Every file belongs to exactly one scope. Generated files, such as lockfiles and
    snapshots, belong to one scope per stage; regenerate them after integrating. Contracts land
    in a stage before their consumers.
-3. Brief. Brief later stages from what earlier stages actually landed. State the goal, the
+3. Brief. Brief later stages from what earlier stages landed. State the goal, the
    relevant existing code, the files it owns, the files off limits, the contracts it builds
    against, the one acceptance command, the quality bar, and the report format: files changed,
    acceptance output, blockers, and each decision with what it was chosen over and why.
@@ -70,9 +70,9 @@ In every brief and review.
 - A worker runs only what proves its scope: the acceptance command, a screenshot of its UI result,
   or a bug's repro. Only a verification scope runs suites or devices: every run is re-read each
   step.
-- UI scopes also follow the `design` skill. A subagent returns its variants; the main thread shows
-  them, dispatches integration only after the user picks one, and runs the skill's screen check on
-  the result.
+- UI scopes follow the `design` skill, which defines their brief. If the user wants variants,
+  integration waits for their pick; else the single design integrates. The main thread runs the
+  skill's screen check on the result.
 - Never read `.env` files, keys, or process lists. Never use the user's servers, databases,
   devices, or ports; start and stop your own.
 - Never ask the user: take the recommended option and report it.
