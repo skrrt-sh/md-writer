@@ -27,9 +27,9 @@
 ## Installation
 
 Two ways in, two philosophies. **The [Claude Code plugin](https://code.claude.com/docs/en/plugins)**
-installs the whole set as a managed, read-only bundle that updates when we ship — you subscribe
+installs the whole set as a managed, read-only bundle that updates when we ship. You subscribe
 rather than fork. **[skills.sh](https://skills.sh)** puts editable skill files in your project, so
-you can hack on them and make them your own. Pick one — installing both leaves you with every
+you can hack on them and make them your own. Pick one: installing both leaves you with every
 skill twice.
 
 ### 1. Get the skills
@@ -59,15 +59,9 @@ Or, from inside a session:
 /plugin install term@skrrt
 ```
 
-Each bucket is its own plugin, versioned and released independently — install only the ones you
+Each bucket is its own plugin, versioned and released independently, so install only the ones you
 want. These skills are not in Claude Code's official marketplace, so the `marketplace add` step is
 required once; after that, `claude plugin update ship` pulls new versions.
-
-> **Upgrading from the single `skrrt` plugin?** It was split into `ship` and `docs` so the slash
-> namespace names the bucket — `/skrrt:commit` is now `/ship:commit`. The marketplace declares the
-> `skrrt` → `ship` rename, so an updated marketplace migrates your install automatically; if skills
-> go missing afterwards, `claude plugin install ship@skrrt` repairs it. `docs` is new either way —
-> install it explicitly.
 
 </details>
 
@@ -79,20 +73,20 @@ npx skills add skrrt-sh/skills
 ```
 
 Pick the skills you want, and which coding agents to install them on. **The installer lets you
-choose which skills to take — make sure `setup` is one of them.**
+choose which skills to take. Make sure `setup` is one of them.**
 
 </details>
 
 <details>
 <summary><strong>For tinkerers</strong></summary>
 
-Use the same installer, on any agent — including Claude Code:
+Use the same installer, on any agent, including Claude Code:
 
 ```bash
 npx skills add skrrt-sh/skills
 ```
 
-It writes the skills into your repo as ordinary files you own and can edit — by default a
+It writes the skills into your repo as ordinary files you own and can edit: by default a
 canonical copy under `.agents/skills/`, symlinked into each agent's directory, so one edit
 reaches every agent. Pass `--copy` for independent per-agent copies instead, which you need on
 filesystems without symlink support. Nothing updates behind your back; pull the latest changes
@@ -108,18 +102,18 @@ Working on the skills themselves? Symlink every one of them into `~/.claude/skil
 
 ### 2. Run the setup skill
 
-In your agent, run it once per repo — `/ship:setup` on a plugin install, `/setup` on a
+In your agent, run it once per repo: `/ship:setup` on a plugin install, `/setup` on a
 skills.sh install (see the note on skill names below). It will:
 
 - Add a short, marker-delimited pointer to `AGENTS.md` at the repo root, creating it if missing.
   An existing `CLAUDE.md` or `.claude/CLAUDE.md` is moved into it and deleted, because Claude Code
   reads `AGENTS.md` only when no `CLAUDE.md` exists. `CLAUDE.local.md` is left alone
-- Analyze the repo — CI, feature flags, contributor count, deploy cadence, existing branches —
+- Analyze the repo (CI, feature flags, contributor count, deploy cadence, existing branches)
   and recommend a **branching strategy** (GitHub Flow, Trunk-Based Development, or Gitflow),
   with all three presented so you make the final call
 - Write only the chosen strategy to `.agents/ship.md`, loaded by the ship skills when needed
 
-### 3. Bam — you're ready to go
+### 3. Bam, you're ready to go
 
 ```text
 /ship:commit prepare a clean conventional commit for the auth refresh-token changes
@@ -128,9 +122,9 @@ skills.sh install (see the note on skill names below). It will:
 ```
 
 **Skill names depend on how you installed.** Claude Code namespaces plugin skills by plugin
-name, and each bucket is its own plugin — so a plugin install gives you `/<bucket>:<skill>`, such as
+name, and each bucket is its own plugin, so a plugin install gives you `/<bucket>:<skill>`, such as
 `/ship:commit` or `/dev:subagents`. A skills.sh or `~/.claude/skills` install uses the bare skill
-name — `/commit`, `/subagents`. The rest of this README uses the bare names for brevity.
+name: `/commit`, `/subagents`. The rest of this README uses the bare names for brevity.
 
 ## Skills
 
@@ -144,13 +138,13 @@ Coding and design are separate tracks. Ask in plain words for ordinary work; the
 activate on their own. Call an entry point when you want its workflow:
 
 | You want to | Call |
-| Make a promo or product video | `/art:video <task>` |
 | --- | --- |
 | Write or fix code in one place | just ask |
 | Build several independent parts in parallel | `/dev:subagents <plan>` |
 | Design or polish UI | `/ui:design <task>` |
 | Build a multi-part feature with UI | `/dev:subagents /ui:design <plan>` |
 | Make a consistent image set | `/art:image <task>` |
+| Make a promo or product video | `/art:video <task>` |
 | Commit, open a PR, release | `/ship:commit`, `/ship:pr`, `/ship:release` |
 
 `subagents` implements a single scope in the main thread and delegates only work that splits
@@ -167,23 +161,23 @@ appears in more than one image.
 
 ### ship
 
-Git shipping workflow — conventional commits, pull/merge requests, and releases with the matching
+Git shipping workflow: conventional commits, pull/merge requests, and releases with the matching
 forge CLI. Bucket index: [`skills/ship/`](skills/ship/README.md).
 
-- **[setup](skills/ship/setup/SKILL.md)** — Add the ship policy pointer and pick a branching
+- **[setup](skills/ship/setup/SKILL.md)**: Add the ship policy pointer and pick a branching
   strategy. Run once per repo, before the rest.
-- **[commit](skills/ship/commit/SKILL.md)** — Split the worktree into focused conventional commits
+- **[commit](skills/ship/commit/SKILL.md)**: Split the worktree into focused conventional commits
   with a mandatory gitmoji, guarding against commits on a protected branch.
-- **[pr](skills/ship/pr/SKILL.md)** — Push the branch and open a GitHub PR or GitLab MR with the
+- **[pr](skills/ship/pr/SKILL.md)**: Push the branch and open a GitHub PR or GitLab MR with the
   forge's own CLI, targeting the branch your strategy dictates. Asked to merge, it waits for green
   checks, merges, returns to an updated main, and removes the merged branch and worktree.
-- **[release](skills/ship/release/SKILL.md)** — Draft curated release notes from the commit range,
+- **[release](skills/ship/release/SKILL.md)**: Draft curated release notes from the commit range,
   update an existing changelog, and publish the release.
 
-**Recommended permissions:** these skills set no `allowed-tools` of their own, so the project's
-shared allow/ask/deny rules in `.claude/settings.json` govern them. A template ships at
-[`templates/claude-settings.json`](templates/claude-settings.json)
-— merge it into your project's `.claude/settings.json` for read-only git allowed automatically,
+**Recommended permissions:** `pr` and `release` pre-approve only their read-only forge detector, so
+the project's shared allow/ask/deny rules in `.claude/settings.json` govern them. A template ships at
+[`templates/claude-settings.json`](templates/claude-settings.json).
+Merge it into your project's `.claude/settings.json` for read-only git allowed automatically,
 mutating git/`gh`/`glab` escalated with `permissions.ask`, force-push escalated to human approval,
 and destructive commands such as `git reset --hard` denied.
 
@@ -191,7 +185,7 @@ and destructive commands such as `git reset --hard` denied.
 
 Documentation authoring tools. Bucket index: [`skills/docs/`](skills/docs/README.md).
 
-- **[md-writer](skills/docs/md-writer/SKILL.md)** — Format and validate the README, architecture,
+- **[md-writer](skills/docs/md-writer/SKILL.md)**: Format and validate the README, architecture,
   decisions, and plan docs, with Mermaid diagrams, comparison tables, and a lint-clean finish.
 
 ```text
@@ -206,7 +200,7 @@ project-level `.markdownlint.json` (`.jsonc`/`.yaml`/`.yml` also work) and falls
 skill's bundled default. It prefers a pinned local `markdownlint-cli2`, then the exact pinned
 version through `npx`. The validator auto-fixes mechanical rules in place and reports only what
 needs judgment
-— line length, fence languages, headings, links — so the agent spends tokens on those alone. It
+(line length, fence languages, headings, links), so the agent spends tokens on those alone. It
 lints the project docs, README included; other well-known repo files (`CHANGELOG`, `CONTRIBUTING`,
 …) and `.claude/` files are skipped and never rewritten. Missing tooling is an
 explicit failure, never a false validation pass.
@@ -266,20 +260,20 @@ Consistent image sets with the Higgsfield connector, or its CLI as a fallback, a
 videos. Bucket index: [`skills/art/`](skills/art/README.md).
 
 - **[style](skills/art/style/SKILL.md)**: Turn reference images into a written style file, proven
-- **[video](skills/art/video/SKILL.md)**: Write the video's rules, timed beats, and a storyboard
-  first, build it in code (HyperFrames) or with AI shots, then inspect every render: contact
-  sheet, cuts and shot lengths, transition strips, and loudness.
   on unrelated subjects with no images attached, then frozen.
 - **[prop](skills/art/prop/SKILL.md)**: Freeze an object's identity and render a master plus every
   angle, so it looks identical in every image.
 - **[image](skills/art/image/SKILL.md)**: Render the set from the style file and props, two or
   three takes each, check every image on a contact sheet, and re-render misses.
-/video make a 20 second launch video for the new dashboard
+- **[video](skills/art/video/SKILL.md)**: Write the video's rules, timed beats, and a storyboard
+  first, build it in code (HyperFrames) or with AI shots, then inspect every render: contact
+  sheet, cuts and shot lengths, transition strips, and loudness.
 
 ```text
 /style turn these three references into our illustration style
 /prop keep the red backpack identical in every image
 /image generate the six feature illustrations for the landing page
+/video make a 20 second launch video for the new dashboard
 ```
 
 ### term
@@ -296,47 +290,27 @@ Terminal look and feel for Claude Code. Bucket index: [`skills/term/`](skills/te
 
 ## Requirements
 
-- [Claude Code](https://docs.anthropic.com/en/docs/claude-code) — any version with plugin
+- [Claude Code](https://docs.anthropic.com/en/docs/claude-code): any version with plugin
   marketplace support (`claude plugin marketplace`) for the plugin install; v1.0.33+ otherwise
 - `gh` for GitHub remotes, `glab` for GitLab remotes (used by `/pr` and `/release`)
-- For `video`: FFmpeg (`ffmpeg`, `ffprobe`) and `python3` for its inspect script, plus Node.js
-  22.19+ for the HyperFrames code route
-- Node.js 22.20+ — the `npx skills` installer declares `>=22.20.0`, and the `md-writer`
+- Node.js 22.20+: the `npx skills` installer declares `>=22.20.0`, and the `md-writer`
   validator's `markdownlint-cli2` requires `>=22` as of 0.23
 - `python3`, `jq`, and a [Nerd Font](https://www.nerdfonts.com) for `statusline`
 - The [Higgsfield](https://higgsfield.ai) connector, or the signed-in `higgsfield` CLI as a
   fallback, plus `jq`, `curl`, and ImageMagick (`magick`) for `art`
+- For `video`: FFmpeg (`ffmpeg`, `ffprobe`) and `python3` for its inspect script, plus Node.js
+  22.19+ for the HyperFrames code route
 
 ## Repository Structure
 
-```text
-.
-├── .claude-plugin/                # Marketplace and aggregate manifests
-├── .github/workflows/validate.yml # Public CI validation
-├── .agents/ship.md                # This repo's selected ship policy
-├── scripts/
-│   ├── list-skills.sh             # List every discovered skill
-│   ├── link-skills.sh             # Local development links
-│   ├── validate-skills.sh         # Structure, links, budgets, and eval schemas
-│   ├── test-*.sh                  # Setup, forge detector, validator, installed paths
-│   └── test-skills.sh             # Complete deterministic test suite
-├── skills/
-│   ├── ship/                      # setup, commit, pr, release
-│   ├── docs/md-writer/
-│   ├── dev/                       # subagents, herdr-agents, design-principles, testing, research, reporting, self-documenting
-│   ├── ui/design/
-│   ├── art/                       # style, prop, image
-│   └── term/                      # statusline
-└── templates/claude-settings.json # Recommended Claude permissions
-```
+Skills are grouped into buckets under `skills/<bucket>/<name>/`, and each bucket is its own Claude
+Code plugin. A skill keeps only its core workflow in `SKILL.md`. Conditional knowledge lives one
+level deep under `references/`, deterministic operations under `scripts/`, output templates under
+`assets/`, behavior eval manifests under `evals/`, and Codex UI policy in `agents/openai.yaml`.
 
-Within a skill: `SKILL.md`, `references/`, `scripts/`, `assets/`, `config/`, `agents/openai.yaml`,
-`evals/`.
-
-Each skill keeps only its core workflow in `SKILL.md`. Conditional knowledge lives one level deep
-under `references/`; deterministic operations live under `scripts/`; output templates live under
-`assets/`; behavior eval manifests live under `evals/`; Codex UI policy lives in
-`agents/openai.yaml`.
+Outside the buckets, `scripts/` holds the validator and the test suite CI runs,
+`templates/claude-settings.json` the recommended Claude permissions, and
+[`docs/decisions.md`](docs/decisions.md) the decisions behind this layout.
 
 ## Contributing
 
@@ -375,9 +349,9 @@ first and grade against real repository state afterwards:
 python3 scripts/grade-eval-runs.py <workspace>/iteration-N  # writes grading.json per run
 ```
 
-`grade-eval-runs.py` decides the objective assertions and leaves process assertions (\"the staged
-diff was reviewed\") as `passed: null` for a human or grading agent. Snapshot a baseline skill with
-`rsync -a`, never `cp -r` — plain `cp -r` breaks the `node_modules/.bin` symlinks and the baseline
+`grade-eval-runs.py` decides the objective assertions and leaves process assertions ("the staged
+diff was reviewed") as `passed: null` for a human or grading agent. Snapshot a baseline skill with
+`rsync -a`, never `cp -r`: plain `cp -r` breaks the `node_modules/.bin` symlinks and the baseline
 then fails on tooling rather than on behavior.
 
 Use the skill-creator to run each behavior case in a fresh context both with the skill and against a
@@ -388,20 +362,20 @@ workspace:
 /skill-creator audit our skills, run evals
 ```
 
-Eval workspaces (`md-writer-workspace/`, `ship-workspace/`) are gitignored — they are runtime
-artifacts from running evals, not committed.
+Eval workspaces (`<name>-workspace/`) are gitignored: they are runtime artifacts from running
+evals, not committed.
 
 ### Adding a Skill
 
 1. Create `skills/<bucket>/<name>/SKILL.md` and only the needed `references/`, `scripts/`,
    `assets/`, and `evals/` resources. Generate `agents/openai.yaml`.
-2. Add `"./<name>"` to the `skills` array in `skills/<bucket>/.claude-plugin/plugin.json` — the
+2. Add `"./<name>"` to the `skills` array in `skills/<bucket>/.claude-plugin/plugin.json`, the
    bucket's own plugin manifest, and where Claude Code reads it from.
 3. Add `"./skills/<bucket>/<name>"` to the `skills` array in the root `.claude-plugin/plugin.json`,
    the repo-wide aggregate.
 4. Add a linked entry to the bucket's `README.md` and to the [Skills](#skills) section above.
 
-`.claude-plugin/marketplace.json` needs no edit for a new skill — it lists buckets, not skills.
+`.claude-plugin/marketplace.json` needs no edit for a new skill: it lists buckets, not skills.
 A **new bucket** does need one: create `skills/<bucket>/.claude-plugin/plugin.json` and add a
 matching entry pointing `"source"` at `./skills/<bucket>`. Each bucket carries its own `version`
 and releases on its own cadence.
@@ -412,8 +386,7 @@ and releases on its own cadence.
 .agents/skills/           # Installed dev skills (gitignored, restored from lockfile)
 .agents/ship.md           # This repo's ship policy (committed)
 skills-lock.json          # Lockfile for dev skills (committed)
-md-writer-workspace/      # md-writer eval artifacts (gitignored)
-ship-workspace/           # ship eval artifacts (gitignored)
+<name>-workspace/         # eval run artifacts (gitignored)
 ```
 
 ## License

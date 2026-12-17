@@ -1,7 +1,7 @@
 {
   "name": "docs",
   "version": "4.0.0",
-  "description": "Documentation authoring — structured markdown with YAML frontmatter, Mermaid diagrams, and auto-fixed lint-clean output.",
+  "description": "Documentation authoring: the README, architecture, decisions, and plan docs with Mermaid diagrams and auto-fixed, lint-clean Markdown.",
   "author": {
     "name": "skrrt-sh",
     "url": "https://github.com/skrrt-sh"
@@ -13,7 +13,6 @@
     "markdown",
     "documentation",
     "mermaid",
-    "knowledge-base",
     "markdownlint"
   ],
   "skills": [

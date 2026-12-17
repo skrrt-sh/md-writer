@@ -32,8 +32,8 @@ changesets, Lerna, and Nx use for per-package releases in a monorepo, and it is 
 
 ## No repo-wide `vX.Y.Z` tag
 
-Chosen over tagging the whole repo alongside the bucket tags. The repo ships three independently versioned
-plugins, so there is no single number such a tag could carry.
+Chosen over tagging the whole repo alongside the bucket tags. Each bucket is its own independently versioned
+plugin, so there is no single number such a tag could carry.
 
 ## Tags are created with `git tag -a`, not `claude plugin tag`
 

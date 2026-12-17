@@ -4,7 +4,7 @@
     "name": "skrrt-sh",
     "url": "https://github.com/skrrt-sh"
   },
-  "description": "Skrrt agent skills as installable Claude Code plugins — one plugin per bucket.",
+  "description": "Skrrt agent skills as installable Claude Code plugins, one plugin per bucket.",
   "renames": {
     "skrrt": "ship"
   },
@@ -25,13 +25,12 @@
     {
       "name": "docs",
       "source": "./skills/docs",
-      "description": "Documentation authoring — structured markdown with YAML frontmatter, Mermaid diagrams, and auto-fixed lint-clean output.",
+      "description": "Documentation authoring: the README, architecture, decisions, and plan docs with Mermaid diagrams and auto-fixed, lint-clean Markdown.",
       "category": "workflow",
       "keywords": [
         "markdown",
         "documentation",
         "mermaid",
-        "knowledge-base",
         "markdownlint"
       ]
     },
