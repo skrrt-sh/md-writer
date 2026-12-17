@@ -1,0 +1,22 @@
+[
+  {"query": "show me a few versions of the home screen to pick from", "should_trigger": true},
+  {"query": "build three options for the checkout: one-page, stepped, and a sheet", "should_trigger": true},
+  {"query": "I want a picker to flip between designs of the dashboard", "should_trigger": true},
+  {"query": "make a playground where I can tune the card radius and density live", "should_trigger": true},
+  {"query": "give me alternatives for the empty state and let me compare them", "should_trigger": true},
+  {"query": "set up a studio panel for the onboarding variants", "should_trigger": true},
+  {"query": "let me switch the variant, theme and device to compare the pricing card", "should_trigger": true},
+  {"query": "add a debug overlay in the SwiftUI app to flip between two layouts", "should_trigger": true},
+  {"query": "fix the null pointer in the sync service", "should_trigger": false},
+  {"query": "write tests for the pricing rules", "should_trigger": false},
+  {"query": "commit and open a PR", "should_trigger": false},
+  {"query": "migrate the database schema to add a tags column", "should_trigger": false},
+  {"query": "why is the rust build failing in CI", "should_trigger": false},
+  {"query": "add rate limiting to the API", "should_trigger": false},
+  {"query": "install the status line", "should_trigger": false},
+  {"query": "add a feature flag service for gradual rollouts", "should_trigger": false},
+  {"query": "set up the release notes for v2", "should_trigger": false},
+  {"query": "research which queue to use for background jobs", "should_trigger": false},
+  {"query": "change the button label to Continue", "should_trigger": false},
+  {"query": "add a settings page toggle for dark mode in production", "should_trigger": false}
+]

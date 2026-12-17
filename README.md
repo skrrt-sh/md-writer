@@ -142,6 +142,7 @@ activate on their own. Call an entry point when you want its workflow:
 | Write or fix code in one place | just ask |
 | Build several independent parts in parallel | `/dev:subagents <plan>` |
 | Design or polish UI | `/ui:design <task>` |
+| Compare variants of a screen live | `/ui:studio <task>` |
 | Build a multi-part feature with UI | `/dev:subagents /ui:design <plan>` |
 | Make a consistent image set | `/art:image <task>` |
 | Make a promo or product video | `/art:video <task>` |

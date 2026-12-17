@@ -53,7 +53,7 @@
     {
       "name": "ui",
       "source": "./skills/ui",
-      "description": "One design skill on top of Emil Kowalski's and Apple's design skills: modern references, variants, and on-screen checks.",
+      "description": "Design and studio skills on top of Emil Kowalski's and Apple's design skills: modern references, live variant comparison, and on-screen checks.",
       "category": "workflow",
       "keywords": [
         "ui",
