@@ -135,10 +135,10 @@ name — `/commit`, `/subagents`. The rest of this README uses the bare names fo
 ## Skills
 
 Skills are grouped into buckets under [`skills/`](skills/). Every one is user-invocable by name, and
-all but `setup` also activate on their own when the task fits. Side effects are gated where they happen, by the
-permission rules in [`templates/claude-settings.json`](templates/claude-settings.json), which put
-`git commit`, `git push`, and the forge create commands behind an approval prompt. `setup` is a
-run-once configurator, so it stays explicit-only.
+all but `setup` and `statusline` also activate on their own when the task fits. Side effects are gated where they
+happen, by the permission rules in [`templates/claude-settings.json`](templates/claude-settings.json), which put
+`git commit`, `git push`, and the forge create commands behind an approval prompt. `setup` and
+`statusline` are run-once configurators, so they stay explicit-only.
 
 Coding and design are separate tracks. Ask in plain words for ordinary work; the dev skills
 activate on their own. Call an entry point when you want its workflow:
@@ -356,8 +356,8 @@ This restores `.agents/` with the skill-creator used for eval workflows.
 Each skill keeps at least three Agent Skills-compatible behavior cases under `evals/evals.json`.
 These manifests define prompts, expected outputs, and gradeable assertions; they are not test
 results. Every model-invocable skill also carries at least 20 balanced trigger queries in
-`evals/trigger-evals.json`, half of which must be requests it should decline — usually a
-neighbouring skill's territory. `setup` is exempt because it is explicit-only. The ship bucket
+`evals/trigger-evals.json`, half of which must be requests it should decline, usually a
+neighbouring skill's territory. `setup` and `statusline` are exempt because they are explicit-only. The ship bucket
 additionally has a repository-specific integration scenario suite.
 
 Run deterministic schema, script, path-resolution, and lint checks locally exactly as CI does:

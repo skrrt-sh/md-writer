@@ -4,14 +4,15 @@
 
 Chosen over the wider set of Claude Code frontmatter keys. The first three are the Agent Skills spec subset, so
 the skills still package for claude.ai and the Skills API; `disable-model-invocation` is the one exception, for
-`setup`.
+`setup` and `statusline`.
 
-## `setup` is the only skill hidden from model invocation
+## `setup` and `statusline` are the only skills hidden from model invocation
 
-Chosen over hiding every skill with side effects and letting the agent call them only by name. `setup` is a
-run-once configurator the user enters deliberately. Hiding any other skill drops its description from the
-agent's context, and the agent then runs the raw `git`/`gh`/`glab` command instead of the governed workflow, so
-side effects are gated by permission rules instead.
+Chosen over hiding every skill with side effects and letting the agent call them only by name. Both are
+run-once configurators the user enters deliberately, so listing them would cost context in every session for
+nothing. Hiding any other skill drops its description from the agent's context, and the agent then runs the
+raw `git`/`gh`/`glab` command instead of the governed workflow, so side effects are gated by permission rules
+instead.
 
 ## Bundled scripts are invoked directly, without a `bash` prefix or quotes
 

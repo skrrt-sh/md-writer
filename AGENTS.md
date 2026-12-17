@@ -20,7 +20,7 @@ Every skill must also carry `agents/openai.yaml` (Codex interface and invocation
 `evals/evals.json` (at least three behavior cases); every model-invocable skill additionally
 needs `evals/trigger-evals.json` (20+ queries, 8+ each way). `scripts/validate-skills.sh` fails
 without them, and it also fails on any frontmatter key outside `name`, `description`, `allowed-tools`,
-and `disable-model-invocation`. Only `setup` sets `disable-model-invocation: true` and
+and `disable-model-invocation`. Only `setup` and `statusline` set `disable-model-invocation: true` and
 `allow_implicit_invocation: false`; every other skill stays model-invocable. Gate side effects with
 the permission rules in `templates/claude-settings.json`. A skill that bundles scripts pre-approves
 them with `allowed-tools: Bash(${CLAUDE_SKILL_DIR}/scripts/<name>.sh:*)` and invokes them directly,
