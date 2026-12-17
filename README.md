@@ -215,10 +215,11 @@ explicit failure, never a false validation pass.
 
 Implementation workflow tools. Bucket index: [`skills/dev/`](skills/dev/README.md).
 
-- **[subagents](skills/dev/subagents/SKILL.md)**: The main thread plans, briefs, and reviews.
-  Strictly scoped subagents write the code.
-- **[herdr-agents](skills/dev/herdr-agents/SKILL.md)**: Inside Herdr, run each scope as a named
-  agent in its own git worktree, then integrate the diffs and delete the worktrees.
+- **[subagents](skills/dev/subagents/SKILL.md)**: One scope is implemented in the main thread.
+  Independent scopes go to strictly scoped subagents, each with its own model and effort, and the
+  main thread reviews.
+- **[herdr-agents](skills/dev/herdr-agents/SKILL.md)**: Inside herdr-core (`hc`), run each scope
+  as a named agent in its own git worktree, then integrate the diffs and delete the worktrees.
 - **[design-principles](skills/dev/design-principles/SKILL.md)**: DRY, loose coupling, separation
   of concerns, minimal diffs. Every change deletes the code it replaces.
 - **[testing](skills/dev/testing/SKILL.md)**: Test only business logic and its corner cases.
@@ -233,8 +234,8 @@ Implementation workflow tools. Bucket index: [`skills/dev/`](skills/dev/README.m
   only instruction file, and every change fixes or deletes the prose it makes false.
 
 ```text
-/subagents implement the outlined scope, orchestrate and review, delegate the code
-/herdr-agents fan the scopes out to agents in Herdr worktrees
+/subagents split the plan into scopes, delegate them, and review the diffs
+/herdr-agents run each scope as an agent in its own Herdr worktree
 /design-principles build the invitations feature
 /testing write tests for the pricing rules
 /research compare queues for background jobs on Bun
